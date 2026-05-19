@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Python 기말고사 대비 · 파이썬 프로그래밍 05분반</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #14b8a6;
+    --primary-dark: #134e4a;
+    --primary-bg: #ccfbf1;
+    --primary-soft: #f0fdfa;
+    --warn: #c73e1d;
+    --warn-light: #fee2e2;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-400: #94a3b8;
+    --gray-600: #475569;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+    --ink: #0f172a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: 'Noto Sans KR', sans-serif; color: var(--ink); background: var(--gray-50); }
+  code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+  .display { font-family: 'Space Grotesk', sans-serif; }
+  
+  /* Layout */
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 280px;
+    background: white;
+    border-right: 1px solid var(--gray-200);
+    padding: 24px 0;
+    overflow-y: auto;
+    max-height: 100vh;
+    position: sticky;
+    top: 0;
+  }
+  .main { flex: 1; max-width: calc(100vw - 280px); padding: 32px 48px; overflow-x: hidden; }
+  
+  /* Sidebar */
+  .brand { padding: 0 24px 20px; border-bottom: 1px solid var(--gray-200); margin-bottom: 16px; }
+  .brand-title { font-weight: 900; font-size: 18px; color: var(--primary-dark); letter-spacing: -0.02em; }
+  .brand-sub { font-size: 11px; color: var(--gray-400); margin-top: 4px; font-weight: 500; }
+  .nav-group { padding: 12px 16px 8px; font-size: 11px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.05em; }
+  .nav-item {
+    display: block;
+    padding: 8px 24px;
+    color: var(--gray-600);
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-item:hover { background: var(--primary-soft); color: var(--primary-dark); }
+  .nav-item.active { background: var(--primary-soft); color: var(--primary-dark); border-left-color: var(--primary); font-weight: 600; }
+  
+  /* Content */
+  .page-header { margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid var(--gray-200); }
+  .page-title { font-size: 28px; font-weight: 800; color: var(--primary-dark); letter-spacing: -0.02em; }
+  .page-subtitle { font-size: 14px; color: var(--gray-600); margin-top: 4px; }
+  h2 { font-size: 22px; font-weight: 700; margin: 32px 0 12px; color: var(--gray-900); }
+  h3 { font-size: 17px; font-weight: 700; margin: 20px 0 8px; color: var(--gray-800); }
+  p { line-height: 1.7; color: var(--gray-800); }
+  
+  /* Code blocks */
+  pre.code { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; font-size: 13px; overflow-x: auto; line-height: 1.6; margin: 8px 0; }
+  pre.code .kw { color: #f472b6; }
+  pre.code .str { color: #86efac; }
+  pre.code .num { color: #fbbf24; }
+  pre.code .com { color: #64748b; }
+  pre.code .fn { color: #60a5fa; }
+  code.inline { background: #f1f5f9; color: #134e4a; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; font-weight: 500; }
+  
+  /* Boxes */
+  .info-box, .warn-box, .tip-box {
+    padding: 14px 16px; border-radius: 8px; margin: 14px 0;
+    border-left: 4px solid; font-size: 14px;
+  }
+  .info-box { background: var(--primary-soft); border-color: var(--primary); }
+  .warn-box { background: var(--warn-light); border-color: var(--warn); }
+  .tip-box { background: #fef9c3; border-color: #ca8a04; }
+  
+  /* Tables */
+  table.tbl { border-collapse: collapse; margin: 12px 0; width: 100%; max-width: 800px; }
+  table.tbl th { background: var(--primary-bg); color: var(--primary-dark); padding: 10px 14px; text-align: left; font-weight: 700; font-size: 13px; }
+  table.tbl td { padding: 9px 14px; border-bottom: 1px solid var(--gray-200); font-size: 13px; vertical-align: top; }
+  table.tbl tr:hover { background: var(--gray-50); }
+  
+  /* Buttons */
+  .btn { padding: 10px 18px; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; transition: all 0.15s; font-family: inherit; font-size: 14px; }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: var(--gray-100); color: var(--gray-800); }
+  .btn-secondary:hover { background: var(--gray-200); }
+  .btn-warn { background: var(--warn); color: white; }
+  
+  /* Quiz */
+  .quiz-q { background: white; border: 1px solid var(--gray-200); border-radius: 10px; padding: 20px; margin: 16px 0; }
+  .quiz-q-num { display: inline-block; background: var(--primary-bg); color: var(--primary-dark); padding: 2px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+  .quiz-q-points { display: inline-block; background: var(--gray-100); color: var(--gray-600); padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-left: 6px; }
+  .quiz-q-prompt { font-weight: 500; margin-bottom: 10px; font-size: 15px; }
+  .quiz-opt { display: flex; padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: 6px; margin: 6px 0; cursor: pointer; align-items: flex-start; gap: 8px; transition: all 0.1s; }
+  .quiz-opt:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .quiz-opt input { margin-top: 3px; }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; }
+  .quiz-opt.wrong { background: var(--warn-light); border-color: var(--warn); }
+  .quiz-answer-input { width: 100%; padding: 9px 12px; border: 1px solid var(--gray-200); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .quiz-answer-input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+  textarea.quiz-answer-input { min-height: 100px; resize: vertical; }
+  .feedback { padding: 10px 14px; border-radius: 6px; margin-top: 10px; font-size: 13px; }
+  .feedback.ok { background: #dcfce7; color: #14532d; border-left: 3px solid #16a34a; }
+  .feedback.no { background: var(--warn-light); color: #7f1d1d; border-left: 3px solid var(--warn); }
+  .feedback strong { font-weight: 700; }
+  
+  /* Mock exam timer */
+  .timer-bar { position: sticky; top: 0; background: white; border-bottom: 2px solid var(--gray-200); padding: 12px 24px; margin: -32px -48px 24px; z-index: 50; display: flex; justify-content: space-between; align-items: center; }
+  .timer { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--gray-900); }
+  .timer.warn { color: var(--warn); animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0.5; } }
+  
+  /* Home cards */
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: white; border: 1px solid var(--gray-200); border-radius: 10px; padding: 18px; transition: all 0.15s; cursor: pointer; }
+  .card:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(15, 118, 110, 0.1); transform: translateY(-2px); }
+  .card-icon { font-size: 24px; margin-bottom: 8px; }
+  .card-title { font-weight: 700; color: var(--gray-900); font-size: 15px; }
+  .card-desc { font-size: 12px; color: var(--gray-600); margin-top: 4px; line-height: 1.5; }
+  
+  /* Result summary */
+  .result-banner { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 24px 28px; border-radius: 12px; margin-bottom: 20px; }
+  .result-score { font-size: 36px; font-weight: 900; }
+  .result-text { font-size: 14px; opacity: 0.9; margin-top: 4px; }
+  
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { max-width: 100vw; padding: 20px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-title">🐍 Python 기말고사 대비</div>
+      <div class="brand-sub">파이썬 프로그래밍 05분반 · Final</div>
+    </div>
+    
+    <a class="nav-item" data-view="home">🏠 홈</a>
+    
+    <div class="nav-group">개념 정리</div>
+    <a class="nav-item" data-view="concept:string">15. String</a>
+    <a class="nav-item" data-view="concept:list">16. List</a>
+    <a class="nav-item" data-view="concept:stringlist">17. String & List</a>
+    <a class="nav-item" data-view="concept:function">18. Function (built-in)</a>
+    <a class="nav-item" data-view="concept:userfunc">19. User-defined Function</a>
+    <a class="nav-item" data-view="concept:random">20. Random</a>
+    <a class="nav-item" data-view="concept:module">22. Module</a>
+    <a class="nav-item" data-view="concept:tuple">24. Tuple</a>
+    <a class="nav-item" data-view="concept:dict">25-26. Dictionary</a>
+    
+    <div class="nav-group">실전 연습 (주제별)</div>
+    <a class="nav-item" data-view="quiz:string">📝 String</a>
+    <a class="nav-item" data-view="quiz:list">📝 List</a>
+    <a class="nav-item" data-view="quiz:stringlist">📝 String & List</a>
+    <a class="nav-item" data-view="quiz:function">📝 Function</a>
+    <a class="nav-item" data-view="quiz:random">📝 Random</a>
+    <a class="nav-item" data-view="quiz:module">📝 Module</a>
+    <a class="nav-item" data-view="quiz:tuple">📝 Tuple</a>
+    <a class="nav-item" data-view="quiz:dict">📝 Dictionary</a>
+    <a class="nav-item" data-view="quiz:integrated">📝 종합 연습</a>
+    
+    <div class="nav-group">🔥 모의고사</div>
+    <a class="nav-item" data-view="mock:1">└ 모의고사 1 (종합)</a>
+    <a class="nav-item" data-view="mock:2">└ 모의고사 2 (트레이싱)</a>
+    <a class="nav-item" data-view="mock:3">└ 모의고사 3 (코딩)</a>
+    
+    <div class="nav-group">참고</div>
+    <a class="nav-item" data-view="errors">⚠️ 에러 클래스 명</a>
+    <a class="nav-item" data-view="cheatsheet">📋 핵심 요약</a>
+    <a class="nav-item" data-view="midterm-review">📊 중간고사 복기</a>
+  </aside>
+  
+  <main class="main">
+    <div id="view">로딩중...</div>
+  </main>
+</div>
+
+<script>
+// ============================================================
+//  CONCEPTS DATA
+// ============================================================
+const concepts = {};
+
+concepts.string = `
+<div class="page-header">
+  <div class="page-title">15. String (문자열)</div>
+  <div class="page-subtitle">문자열의 구조, 연산자, 메소드를 학습합니다.</div>
+</div>
+
+<h2>📌 String 기본</h2>
+<p>String은 <strong>문자(character)들의 리스트</strong>예요. 한글, 영어, 숫자 등을 담을 수 있어요.</p>
+<pre class="code"><span class="kw">>>></span> name = <span class="str">'apple'</span>
+<span class="kw">>>></span> print(name[<span class="num">0</span>])
+<span class="str">'a'</span>
+<span class="kw">>>></span> school = <span class="str">'HGU'</span>
+<span class="kw">>>></span> print(school[<span class="num">2</span>])
+<span class="str">'U'</span></pre>
+
+<div class="warn-box">
+<strong>⚠️ IndexError 주의!</strong><br>
+인덱스 범위를 벗어나면 <code class="inline">IndexError</code> 발생. <code class="inline">"abc"[3]</code>는 에러! ('abc'는 인덱스 0,1,2만 유효)
+</div>
+
+<h2>🔧 String 연산자</h2>
+<h3>산술 연산자 (+, *)</h3>
+<pre class="code"><span class="kw">>>></span> s1 = <span class="str">'Cutty'</span>
+<span class="kw">>>></span> s2 = <span class="str">'Cat'</span>
+<span class="kw">>>></span> s1 + s2
+<span class="str">'CuttyCat'</span>
+<span class="kw">>>></span> s1 * <span class="num">3</span>
+<span class="str">'CuttyCuttyCutty'</span>
+<span class="kw">>>></span> <span class="str">'@'</span> * <span class="num">10</span>
+<span class="str">'@@@@@@@@@@'</span></pre>
+
+<h3>비교 연산자 (사전식)</h3>
+<p>문자열 비교는 <strong>사전식(lexicographic)</strong>이에요. ASCII 코드 값 기준으로 첫 글자부터 비교.</p>
+<pre class="code"><span class="kw">>>></span> <span class="str">"ocean"</span> < <span class="str">"sea"</span>
+<span class="kw">True</span>   <span class="com"># 'o'(111) < 's'(115)</span>
+<span class="kw">>>></span> <span class="str">"10"</span> < <span class="str">"2"</span>
+<span class="kw">True</span>   <span class="com"># 첫 글자 '1' < '2' (숫자값 아님!)</span>
+<span class="kw">>>></span> <span class="str">"ab"</span> < <span class="str">"abc"</span>
+<span class="kw">True</span>   <span class="com"># 앞부분 같으면 짧은 쪽이 작음</span></pre>
+
+<h3>in 연산자</h3>
+<pre class="code"><span class="kw">>>></span> <span class="str">'a'</span> in <span class="str">'banana'</span>
+<span class="kw">True</span>
+<span class="kw">>>></span> <span class="str">'xy'</span> in <span class="str">'banana'</span>
+<span class="kw">False</span></pre>
+
+<h2>🛠️ String 메소드</h2>
+<table class="tbl">
+<thead><tr><th>메소드</th><th>설명</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">.upper()</code></td><td>대문자로 변환</td><td><code class="inline">"hi".upper()</code> → "HI"</td></tr>
+<tr><td><code class="inline">.lower()</code></td><td>소문자로 변환</td><td><code class="inline">"HI".lower()</code> → "hi"</td></tr>
+<tr><td><code class="inline">.capitalize()</code></td><td>첫 글자만 대문자</td><td><code class="inline">"hello world".capitalize()</code> → "Hello world"</td></tr>
+<tr><td><code class="inline">.swapcase()</code></td><td>대소문자 반전</td><td><code class="inline">"Hi".swapcase()</code> → "hI"</td></tr>
+<tr><td><code class="inline">.find(x)</code></td><td>x의 위치 (없으면 -1)</td><td><code class="inline">"banana".find("na")</code> → 2</td></tr>
+<tr><td><code class="inline">.count(x)</code></td><td>x의 개수</td><td><code class="inline">"banana".count("a")</code> → 3</td></tr>
+<tr><td><code class="inline">.replace(a, b)</code></td><td>a를 b로 교체</td><td><code class="inline">"abc".replace("b","X")</code> → "aXc"</td></tr>
+<tr><td><code class="inline">.split()</code></td><td>공백 기준 나누기 (리스트)</td><td><code class="inline">"a b c".split()</code> → ['a','b','c']</td></tr>
+<tr><td><code class="inline">.split(sep)</code></td><td>sep 기준 나누기</td><td><code class="inline">"a,b,c".split(",")</code> → ['a','b','c']</td></tr>
+<tr><td><code class="inline">.isalpha()</code></td><td>모두 알파벳?</td><td><code class="inline">"abc".isalpha()</code> → True</td></tr>
+<tr><td><code class="inline">.isdigit()</code></td><td>모두 숫자?</td><td><code class="inline">"123".isdigit()</code> → True</td></tr>
+<tr><td><code class="inline">.islower()</code></td><td>모두 소문자?</td><td><code class="inline">"abc".islower()</code> → True</td></tr>
+<tr><td><code class="inline">.isupper()</code></td><td>모두 대문자?</td><td><code class="inline">"ABC".isupper()</code> → True</td></tr>
+<tr><td><code class="inline">.isspace()</code></td><td>모두 공백?</td><td><code class="inline">"   ".isspace()</code> → True</td></tr>
+<tr><td><code class="inline">len(s)</code></td><td>문자열 길이</td><td><code class="inline">len("apple")</code> → 5</td></tr>
+</tbody>
+</table>
+
+<h2>✂️ 슬라이싱 (Slicing)</h2>
+<pre class="code"><span class="kw">>>></span> s = <span class="str">"123456789"</span>
+<span class="kw">>>></span> s[<span class="num">1</span>:<span class="num">5</span>]
+<span class="str">'2345'</span>   <span class="com"># 인덱스 1,2,3,4 (5는 제외!)</span>
+<span class="kw">>>></span> s[:<span class="num">3</span>]
+<span class="str">'123'</span>    <span class="com"># 처음부터 인덱스 3 직전까지</span>
+<span class="kw">>>></span> s[<span class="num">5</span>:]
+<span class="str">'6789'</span>   <span class="com"># 인덱스 5부터 끝까지</span>
+<span class="kw">>>></span> s[::<span class="num">2</span>]
+<span class="str">'13579'</span>  <span class="com"># 2칸씩 건너뛰기</span>
+<span class="kw">>>></span> s[::-<span class="num">1</span>]
+<span class="str">'987654321'</span>  <span class="com"># 역순!</span></pre>
+
+<div class="info-box">
+<strong>💡 핵심 규칙:</strong> <code class="inline">s[start:end:step]</code><br>
+- start: 시작 인덱스 (포함)<br>
+- end: 끝 인덱스 (<strong>제외!</strong>)<br>
+- step: 증가량 (기본 1)
+</div>
+`;
+
+concepts.list = `
+<div class="page-header">
+  <div class="page-title">16. List (리스트)</div>
+  <div class="page-subtitle">시퀀스 자료형, 다양한 메소드, 2D 리스트를 학습합니다.</div>
+</div>
+
+<h2>📌 List 기본</h2>
+<p>List는 <strong>여러 값의 시퀀스</strong>예요. 대괄호 <code class="inline">[ ]</code>로 정의하고, 서로 다른 타입을 섞을 수 있어요. <strong>수정 가능(mutable)</strong>합니다.</p>
+<pre class="code"><span class="kw">>>></span> mylist = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+<span class="kw">>>></span> mixed = [<span class="num">1</span>, <span class="str">"apple"</span>, <span class="num">3.14</span>, <span class="kw">True</span>]   <span class="com"># 타입 섞기 OK</span>
+<span class="kw">>>></span> empty = []
+<span class="kw">>>></span> mylist[<span class="num">0</span>]
+<span class="num">1</span>
+<span class="kw">>>></span> mylist[<span class="num">0</span>] = <span class="num">100</span>   <span class="com"># 수정 가능</span></pre>
+
+<h2>🔧 List 연산자</h2>
+<pre class="code"><span class="kw">>>></span> [<span class="num">1</span>,<span class="num">2</span>] + [<span class="num">3</span>,<span class="num">4</span>]
+[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>]   <span class="com"># 연결</span>
+<span class="kw">>>></span> [<span class="num">0</span>] * <span class="num">5</span>
+[<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]   <span class="com"># 반복</span>
+<span class="kw">>>></span> <span class="num">3</span> in [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>]
+<span class="kw">True</span>
+<span class="kw">>>></span> [<span class="num">1</span>] in [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>]
+<span class="kw">False</span>   <span class="com"># 함정! [1]은 리스트, 원소는 정수 1</span></pre>
+
+<div class="warn-box">
+<strong>⚠️ 중간고사 함정 문제!</strong><br>
+<code class="inline">[1] in [1,2,3]</code>는 <strong>False</strong>!<br>
+리스트 <code class="inline">[1]</code>과 정수 <code class="inline">1</code>은 다른 타입. <code class="inline">in</code>은 <strong>완전히 같은 원소</strong>가 있는지 봐요.
+</div>
+
+<h2>🛠️ List 메소드</h2>
+<table class="tbl">
+<thead><tr><th>메소드</th><th>설명</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">.append(x)</code></td><td>끝에 추가</td><td><code class="inline">[1,2].append(3)</code> → [1,2,3]</td></tr>
+<tr><td><code class="inline">.insert(i, x)</code></td><td>i 위치에 삽입</td><td><code class="inline">[1,3].insert(1,2)</code> → [1,2,3]</td></tr>
+<tr><td><code class="inline">.extend(lst)</code></td><td>여러 개 추가</td><td><code class="inline">[1,2].extend([3,4])</code> → [1,2,3,4]</td></tr>
+<tr><td><code class="inline">.sort()</code></td><td>오름차순 정렬 (in-place)</td><td><code class="inline">[3,1,2].sort()</code> → [1,2,3]</td></tr>
+<tr><td><code class="inline">.sort(reverse=True)</code></td><td>내림차순 정렬</td><td><code class="inline">[1,3,2].sort(reverse=True)</code> → [3,2,1]</td></tr>
+<tr><td><code class="inline">.reverse()</code></td><td>역순 (in-place)</td><td><code class="inline">[1,2,3].reverse()</code> → [3,2,1]</td></tr>
+<tr><td><code class="inline">.pop()</code></td><td>마지막 원소 제거+반환</td><td><code class="inline">[1,2,3].pop()</code> → 3</td></tr>
+<tr><td><code class="inline">.pop(i)</code></td><td>i 위치 원소 제거+반환</td><td><code class="inline">[1,2,3].pop(0)</code> → 1</td></tr>
+<tr><td><code class="inline">.remove(x)</code></td><td>처음 나오는 x 제거</td><td><code class="inline">[1,2,1].remove(1)</code> → [2,1]</td></tr>
+<tr><td><code class="inline">.index(x)</code></td><td>x의 위치</td><td><code class="inline">[1,2,3].index(2)</code> → 1</td></tr>
+<tr><td><code class="inline">.count(x)</code></td><td>x의 개수</td><td><code class="inline">[1,1,2].count(1)</code> → 2</td></tr>
+<tr><td><code class="inline">len(lst)</code></td><td>길이</td><td><code class="inline">len([1,2,3])</code> → 3</td></tr>
+<tr><td><code class="inline">sorted(lst)</code></td><td>정렬된 새 리스트 (원본 X)</td><td><code class="inline">sorted([3,1,2])</code> → [1,2,3]</td></tr>
+<tr><td><code class="inline">sum(lst)</code></td><td>합계</td><td><code class="inline">sum([1,2,3])</code> → 6</td></tr>
+<tr><td><code class="inline">max(lst)</code> / <code class="inline">min(lst)</code></td><td>최대/최소</td><td><code class="inline">max([1,3,2])</code> → 3</td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<strong>💡 sort() vs sorted() 차이:</strong><br>
+- <code class="inline">lst.sort()</code> — 원본 자체를 정렬 (return None)<br>
+- <code class="inline">sorted(lst)</code> — 정렬된 새 리스트 반환 (원본 그대로)
+</div>
+
+<h2>🎯 2D 리스트 (리스트의 리스트)</h2>
+<pre class="code">matrix = [[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>],
+          [<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>],
+          [<span class="num">7</span>,<span class="num">8</span>,<span class="num">9</span>]]
+<span class="kw">print</span>(matrix[<span class="num">1</span>][<span class="num">2</span>])   <span class="com"># 6 (1행 2열)</span>
+
+<span class="com"># 구구단 출력</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">2</span>, <span class="num">10</span>):
+    <span class="kw">for</span> j <span class="kw">in</span> range(<span class="num">1</span>, <span class="num">10</span>):
+        <span class="kw">print</span>(f<span class="str">"{i}*{j}={i*j}"</span>, end=<span class="str">" "</span>)
+    <span class="kw">print</span>()</pre>
+
+<h2>✂️ List 슬라이싱</h2>
+<pre class="code"><span class="kw">>>></span> nums = [<span class="num">0</span>,<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>]
+<span class="kw">>>></span> nums[<span class="num">1</span>:<span class="num">4</span>]
+[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+<span class="kw">>>></span> nums[::<span class="num">2</span>]
+[<span class="num">0</span>, <span class="num">2</span>, <span class="num">4</span>]
+<span class="kw">>>></span> nums[::-<span class="num">1</span>]
+[<span class="num">5</span>, <span class="num">4</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">1</span>, <span class="num">0</span>]</pre>
+`;
+
+concepts.stringlist = `
+<div class="page-header">
+  <div class="page-title">17. String & List</div>
+  <div class="page-subtitle">문자열과 리스트 간의 변환, 그리고 복사(copy) 개념을 학습합니다.</div>
+</div>
+
+<h2>🔄 문자열 ↔ 리스트 변환</h2>
+<h3>list() — 문자열을 문자 리스트로</h3>
+<pre class="code"><span class="kw">>>></span> list(<span class="str">"hello"</span>)
+[<span class="str">'h'</span>, <span class="str">'e'</span>, <span class="str">'l'</span>, <span class="str">'l'</span>, <span class="str">'o'</span>]</pre>
+
+<h3>.split() — 문자열을 단어 리스트로</h3>
+<pre class="code"><span class="kw">>>></span> <span class="str">"apple banana cherry"</span>.split()
+[<span class="str">'apple'</span>, <span class="str">'banana'</span>, <span class="str">'cherry'</span>]
+<span class="kw">>>></span> <span class="str">"a,b,c,d"</span>.split(<span class="str">","</span>)
+[<span class="str">'a'</span>, <span class="str">'b'</span>, <span class="str">'c'</span>, <span class="str">'d'</span>]
+<span class="kw">>>></span> <span class="str">"2026-04-20"</span>.split(<span class="str">"-"</span>)
+[<span class="str">'2026'</span>, <span class="str">'04'</span>, <span class="str">'20'</span>]</pre>
+
+<div class="info-box">
+<strong>💡 .split() 기본값:</strong> 인자 없으면 <strong>공백, 탭, 줄바꿈</strong> 모두 구분자로 사용
+</div>
+
+<h3>.join() — 리스트를 문자열로</h3>
+<pre class="code"><span class="kw">>>></span> <span class="str">" "</span>.join([<span class="str">"hello"</span>, <span class="str">"world"</span>])
+<span class="str">'hello world'</span>
+<span class="kw">>>></span> <span class="str">"-"</span>.join([<span class="str">"2026"</span>, <span class="str">"04"</span>, <span class="str">"20"</span>])
+<span class="str">'2026-04-20'</span>
+<span class="kw">>>></span> <span class="str">""</span>.join([<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>])
+<span class="str">'abc'</span>   <span class="com"># 빈 구분자도 가능</span></pre>
+
+<div class="warn-box">
+<strong>⚠️ join() 사용법:</strong> <code class="inline">'구분자'.join(리스트)</code><br>
+주의: 리스트의 <strong>모든 원소가 문자열</strong>이어야 함!
+</div>
+
+<h2>📋 Shallow Copy vs Deep Copy</h2>
+<h3>1. 그냥 대입 (참조 복사)</h3>
+<pre class="code"><span class="kw">>>></span> c1 = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+<span class="kw">>>></span> c2 = c1   <span class="com"># 같은 메모리 가리킴!</span>
+<span class="kw">>>></span> c2[<span class="num">0</span>] = <span class="num">99</span>
+<span class="kw">>>></span> c1
+[<span class="num">99</span>, <span class="num">2</span>, <span class="num">3</span>]   <span class="com"># c1도 같이 변경됨!</span>
+<span class="kw">>>></span> id(c1) == id(c2)
+<span class="kw">True</span>   <span class="com"># 같은 메모리 주소</span></pre>
+
+<h3>2. Deep Copy (완전한 복사)</h3>
+<pre class="code"><span class="kw">>>></span> <span class="kw">from</span> copy <span class="kw">import</span> <span class="kw">*</span>
+<span class="kw">>>></span> c1 = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+<span class="kw">>>></span> c2 = deepcopy(c1)   <span class="com"># 새 메모리에 복사</span>
+<span class="kw">>>></span> c2[<span class="num">0</span>] = <span class="num">99</span>
+<span class="kw">>>></span> c1
+[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]   <span class="com"># 원본 그대로!</span>
+<span class="kw">>>></span> id(c1) == id(c2)
+<span class="kw">False</span>   <span class="com"># 다른 메모리 주소</span></pre>
+
+<div class="tip-box">
+<strong>💡 deepcopy() 사용법:</strong><br>
+1. <code class="inline">from copy import *</code> 또는 <code class="inline">from copy import deepcopy</code><br>
+2. <code class="inline">new_list = deepcopy(original_list)</code><br>
+3. 이제 둘은 완전히 독립적!
+</div>
+
+<h2>🆔 id() 함수</h2>
+<p>객체의 메모리 주소(고유 식별번호)를 반환합니다.</p>
+<pre class="code"><span class="kw">>>></span> a = [<span class="num">1</span>, <span class="num">2</span>]
+<span class="kw">>>></span> b = a
+<span class="kw">>>></span> c = deepcopy(a)
+<span class="kw">>>></span> id(a) == id(b)
+<span class="kw">True</span>
+<span class="kw">>>></span> id(a) == id(c)
+<span class="kw">False</span></pre>
+`;
+
+concepts.function = `
+<div class="page-header">
+  <div class="page-title">18. Function (내장 함수)</div>
+  <div class="page-subtitle">Python의 내장 함수와 math 모듈을 학습합니다.</div>
+</div>
+
+<h2>📌 함수란?</h2>
+<p>특정 작업을 수행하는 코드 블록. 입력(매개변수)을 받아 출력(반환값)을 만들 수 있어요.</p>
+
+<h2>🔧 자주 쓰는 내장 함수</h2>
+<table class="tbl">
+<thead><tr><th>함수</th><th>설명</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">print()</code></td><td>출력</td><td><code class="inline">print("hi")</code></td></tr>
+<tr><td><code class="inline">input()</code></td><td>입력 (str 반환)</td><td><code class="inline">x = input("이름: ")</code></td></tr>
+<tr><td><code class="inline">int(x)</code></td><td>정수 변환</td><td><code class="inline">int("10")</code> → 10</td></tr>
+<tr><td><code class="inline">float(x)</code></td><td>실수 변환</td><td><code class="inline">float("3.14")</code> → 3.14</td></tr>
+<tr><td><code class="inline">str(x)</code></td><td>문자열 변환</td><td><code class="inline">str(10)</code> → "10"</td></tr>
+<tr><td><code class="inline">list(x)</code></td><td>리스트 변환</td><td><code class="inline">list("abc")</code> → ['a','b','c']</td></tr>
+<tr><td><code class="inline">type(x)</code></td><td>타입 확인</td><td><code class="inline">type(10)</code> → &lt;class 'int'&gt;</td></tr>
+<tr><td><code class="inline">len(x)</code></td><td>길이</td><td><code class="inline">len("abc")</code> → 3</td></tr>
+<tr><td><code class="inline">range(n)</code></td><td>0부터 n-1까지</td><td><code class="inline">list(range(3))</code> → [0,1,2]</td></tr>
+<tr><td><code class="inline">abs(x)</code></td><td>절댓값</td><td><code class="inline">abs(-5)</code> → 5</td></tr>
+<tr><td><code class="inline">round(x)</code></td><td>반올림</td><td><code class="inline">round(3.7)</code> → 4</td></tr>
+<tr><td><code class="inline">round(x, n)</code></td><td>n자리 반올림</td><td><code class="inline">round(3.14159, 2)</code> → 3.14</td></tr>
+<tr><td><code class="inline">max(...)</code></td><td>최댓값</td><td><code class="inline">max(1,5,3)</code> → 5</td></tr>
+<tr><td><code class="inline">min(...)</code></td><td>최솟값</td><td><code class="inline">min(1,5,3)</code> → 1</td></tr>
+<tr><td><code class="inline">sum(lst)</code></td><td>합계</td><td><code class="inline">sum([1,2,3])</code> → 6</td></tr>
+<tr><td><code class="inline">sorted(lst)</code></td><td>정렬된 새 리스트</td><td><code class="inline">sorted([3,1,2])</code> → [1,2,3]</td></tr>
+<tr><td><code class="inline">chr(n)</code></td><td>유니코드 → 문자</td><td><code class="inline">chr(65)</code> → 'A'</td></tr>
+<tr><td><code class="inline">ord(c)</code></td><td>문자 → 유니코드</td><td><code class="inline">ord('A')</code> → 65</td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<strong>💡 chr/ord 핵심:</strong><br>
+- 'A' = 65, 'Z' = 90<br>
+- 'a' = 97, 'z' = 122<br>
+- '0' = 48, '9' = 57
+</div>
+
+<h2>📐 math 모듈</h2>
+<pre class="code"><span class="kw">import</span> math
+<span class="kw">print</span>(math.pi)         <span class="com"># 3.141592653589793</span>
+<span class="kw">print</span>(math.e)          <span class="com"># 2.718281828459045</span>
+<span class="kw">print</span>(math.sqrt(<span class="num">16</span>))    <span class="com"># 4.0</span>
+<span class="kw">print</span>(math.pow(<span class="num">2</span>, <span class="num">3</span>))   <span class="com"># 8.0</span>
+<span class="kw">print</span>(math.ceil(<span class="num">3.2</span>))    <span class="com"># 4 (올림)</span>
+<span class="kw">print</span>(math.floor(<span class="num">3.8</span>))   <span class="com"># 3 (내림)</span>
+<span class="kw">print</span>(math.factorial(<span class="num">5</span>)) <span class="com"># 120</span>
+<span class="kw">print</span>(math.fabs(-<span class="num">5</span>))    <span class="com"># 5.0 (절댓값, float)</span></pre>
+
+<table class="tbl">
+<thead><tr><th>함수</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">math.pi</code></td><td>π = 3.14159...</td></tr>
+<tr><td><code class="inline">math.e</code></td><td>e = 2.71828...</td></tr>
+<tr><td><code class="inline">math.sqrt(x)</code></td><td>제곱근 (float)</td></tr>
+<tr><td><code class="inline">math.pow(x, y)</code></td><td>x의 y제곱 (float)</td></tr>
+<tr><td><code class="inline">math.ceil(x)</code></td><td>올림 (정수)</td></tr>
+<tr><td><code class="inline">math.floor(x)</code></td><td>내림 (정수)</td></tr>
+<tr><td><code class="inline">math.factorial(n)</code></td><td>n!</td></tr>
+<tr><td><code class="inline">math.fabs(x)</code></td><td>절댓값 (float)</td></tr>
+<tr><td><code class="inline">math.log(x)</code></td><td>자연로그</td></tr>
+<tr><td><code class="inline">math.log2(x)</code> / <code class="inline">log10(x)</code></td><td>밑이 2/10인 로그</td></tr>
+<tr><td><code class="inline">math.sin/cos/tan(x)</code></td><td>삼각함수 (라디안)</td></tr>
+<tr><td><code class="inline">math.radians(deg)</code></td><td>도 → 라디안</td></tr>
+<tr><td><code class="inline">math.degrees(rad)</code></td><td>라디안 → 도</td></tr>
+</tbody>
+</table>
+`;
+
+concepts.userfunc = `
+<div class="page-header">
+  <div class="page-title">19. User-defined Function (사용자 정의 함수)</div>
+  <div class="page-subtitle">직접 함수를 정의하고 호출하는 방법을 학습합니다.</div>
+</div>
+
+<h2>📌 함수 정의 기본</h2>
+<pre class="code"><span class="kw">def</span> <span class="fn">함수이름</span>(매개변수):
+    <span class="com"># 실행할 코드</span>
+    <span class="kw">return</span> 반환값   <span class="com"># 선택</span>
+
+<span class="com"># 함수 호출</span>
+result = <span class="fn">함수이름</span>(인자)</pre>
+
+<h2>🎯 함수의 4가지 유형</h2>
+
+<h3>① 매개변수 X, 반환값 X</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">greet</span>():
+    <span class="kw">print</span>(<span class="str">"Hello!"</span>)
+
+<span class="fn">greet</span>()   <span class="com"># Hello!</span></pre>
+
+<h3>② 매개변수 O, 반환값 X</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">greet</span>(name):
+    <span class="kw">print</span>(f<span class="str">"Hello, {name}!"</span>)
+
+<span class="fn">greet</span>(<span class="str">"Alice"</span>)   <span class="com"># Hello, Alice!</span></pre>
+
+<h3>③ 매개변수 X, 반환값 O</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">get_pi</span>():
+    <span class="kw">return</span> <span class="num">3.14</span>
+
+x = <span class="fn">get_pi</span>()
+<span class="kw">print</span>(x)   <span class="com"># 3.14</span></pre>
+
+<h3>④ 매개변수 O, 반환값 O</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">add</span>(a, b):
+    <span class="kw">return</span> a + b
+
+<span class="kw">print</span>(<span class="fn">add</span>(<span class="num">3</span>, <span class="num">5</span>))   <span class="com"># 8</span></pre>
+
+<h2>📤 여러 값 반환 (튜플로)</h2>
+<pre class="code"><span class="kw">def</span> <span class="fn">divmod_custom</span>(a, b):
+    <span class="kw">return</span> a // b, a % b   <span class="com"># 튜플로 반환</span>
+
+q, r = <span class="fn">divmod_custom</span>(<span class="num">17</span>, <span class="num">5</span>)
+<span class="kw">print</span>(q, r)   <span class="com"># 3 2</span>
+
+result = <span class="fn">divmod_custom</span>(<span class="num">17</span>, <span class="num">5</span>)
+<span class="kw">print</span>(result)   <span class="com"># (3, 2)</span>
+<span class="kw">print</span>(type(result))   <span class="com"># &lt;class 'tuple'&gt;</span></pre>
+
+<div class="warn-box">
+<strong>⚠️ 함정:</strong> 여러 값을 return하면 <strong>튜플</strong>로 반환됨! (리스트가 아님)
+</div>
+
+<h2>🌐 Global vs Local 변수</h2>
+<h3>지역 변수 (Local)</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">f</span>():
+    x = <span class="num">10</span>   <span class="com"># 함수 내부에서만 유효</span>
+    <span class="kw">print</span>(x)
+
+<span class="fn">f</span>()         <span class="com"># 10</span>
+<span class="kw">print</span>(x)    <span class="com"># NameError! x는 함수 밖에서 모름</span></pre>
+
+<h3>전역 변수 (Global)</h3>
+<pre class="code">x = <span class="num">10</span>   <span class="com"># 전역 변수</span>
+
+<span class="kw">def</span> <span class="fn">f</span>():
+    <span class="kw">print</span>(x)   <span class="com"># 읽기는 OK</span>
+
+<span class="fn">f</span>()         <span class="com"># 10</span></pre>
+
+<h3>global 키워드 — 함수 안에서 전역 변수 수정</h3>
+<pre class="code">x = <span class="num">10</span>
+
+<span class="kw">def</span> <span class="fn">modify</span>():
+    <span class="kw">global</span> x      <span class="com"># 이거 없으면 새 지역 변수가 됨!</span>
+    x = <span class="num">99</span>
+
+<span class="fn">modify</span>()
+<span class="kw">print</span>(x)   <span class="com"># 99</span></pre>
+
+<div class="info-box">
+<strong>💡 핵심:</strong><br>
+- 함수 내에서 <strong>읽기만</strong> → global 필요 없음<br>
+- 함수 내에서 <strong>수정</strong>하려면 → <code class="inline">global 변수명</code> 선언 필수
+</div>
+
+<h2>📚 매개변수 vs 인자 (Parameter vs Argument)</h2>
+<pre class="code"><span class="kw">def</span> <span class="fn">add</span>(a, b):    <span class="com"># a, b는 '매개변수(parameter)'</span>
+    <span class="kw">return</span> a + b
+
+<span class="fn">add</span>(<span class="num">3</span>, <span class="num">5</span>)         <span class="com"># 3, 5는 '인자(argument)'</span></pre>
+`;
+
+concepts.random = `
+<div class="page-header">
+  <div class="page-title">20. Random Module</div>
+  <div class="page-subtitle">랜덤 값 생성 함수들을 학습합니다.</div>
+</div>
+
+<h2>📌 random 모듈 사용</h2>
+<pre class="code"><span class="kw">import</span> random</pre>
+
+<h2>🎲 주요 함수</h2>
+<table class="tbl">
+<thead><tr><th>함수</th><th>설명</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">random.randrange(start, stop, step)</code></td><td>범위 내 정수 (stop 제외)</td><td><code class="inline">random.randrange(1, 10)</code> → 1~9</td></tr>
+<tr><td><code class="inline">random.randrange(stop)</code></td><td>0부터 stop-1까지</td><td><code class="inline">random.randrange(5)</code> → 0~4</td></tr>
+<tr><td><code class="inline">random.uniform(a, b)</code></td><td>a~b 사이 실수</td><td><code class="inline">random.uniform(1, 2)</code> → 1.7345...</td></tr>
+<tr><td><code class="inline">random.choice(seq)</code></td><td>시퀀스에서 <strong>1개</strong> 선택</td><td><code class="inline">random.choice([1,2,3])</code> → 2</td></tr>
+<tr><td><code class="inline">random.sample(seq, n)</code></td><td>시퀀스에서 <strong>n개</strong> 중복없이 선택</td><td><code class="inline">random.sample([1,2,3,4], 2)</code> → [3,1]</td></tr>
+<tr><td><code class="inline">random.shuffle(lst)</code></td><td>리스트를 섞음 (in-place)</td><td><code class="inline">random.shuffle([1,2,3])</code></td></tr>
+<tr><td><code class="inline">random.seed(n)</code></td><td>난수 생성기 초기화</td><td><code class="inline">random.seed(42)</code></td></tr>
+</tbody>
+</table>
+
+<div class="tip-box">
+<strong>💡 choice vs sample 차이:</strong><br>
+- <code class="inline">choice</code> — <strong>1개</strong> 선택, 그냥 값 반환 (단일 값)<br>
+- <code class="inline">sample</code> — <strong>여러 개</strong> 선택, 리스트로 반환, 중복 없음
+</div>
+
+<h2>📝 예시</h2>
+<pre class="code"><span class="kw">import</span> random
+
+<span class="com"># 정수 1~9 사이 랜덤</span>
+<span class="kw">print</span>(random.randrange(<span class="num">1</span>, <span class="num">10</span>))
+
+<span class="com"># 실수 1~2 사이 랜덤</span>
+<span class="kw">print</span>(random.uniform(<span class="num">1</span>, <span class="num">2</span>))
+
+<span class="com"># 리스트에서 1개 뽑기</span>
+fruits = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>]
+<span class="kw">print</span>(random.choice(fruits))
+
+<span class="com"># 리스트에서 2개 뽑기 (중복 X)</span>
+<span class="kw">print</span>(random.sample(fruits, <span class="num">2</span>))
+
+<span class="com"># 리스트 섞기</span>
+nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+random.shuffle(nums)
+<span class="kw">print</span>(nums)</pre>
+
+<h2>🎯 응용: 비밀번호 생성기</h2>
+<pre class="code"><span class="kw">import</span> random
+
+<span class="kw">def</span> <span class="fn">generate_password</span>(length):
+    chars = []
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">33</span>, <span class="num">127</span>):   <span class="com"># ASCII ! ~ ~</span>
+        chars.append(chr(i))
+    
+    pw = <span class="str">""</span>
+    <span class="kw">for</span> _ <span class="kw">in</span> range(length):
+        pw += random.choice(chars)
+    <span class="kw">return</span> pw
+
+<span class="kw">print</span>(<span class="fn">generate_password</span>(<span class="num">10</span>))   <span class="com"># 예: "k7@F!2pQ#3"</span></pre>
+`;
+
+concepts.module = `
+<div class="page-header">
+  <div class="page-title">22. Module</div>
+  <div class="page-subtitle">파이썬 표준 모듈들을 학습합니다.</div>
+</div>
+
+<h2>📌 모듈이란?</h2>
+<p>관련 함수, 변수들을 모아놓은 파이썬 파일. <code class="inline">import</code>로 가져와서 사용해요.</p>
+
+<h2>📦 import 방식</h2>
+<pre class="code"><span class="com"># 방식 1: 모듈 전체</span>
+<span class="kw">import</span> math
+<span class="kw">print</span>(math.pi)
+
+<span class="com"># 방식 2: 특정 함수만</span>
+<span class="kw">from</span> math <span class="kw">import</span> pi, sqrt
+<span class="kw">print</span>(pi)
+<span class="kw">print</span>(sqrt(<span class="num">16</span>))
+
+<span class="com"># 방식 3: 전부 가져오기</span>
+<span class="kw">from</span> math <span class="kw">import</span> *
+<span class="kw">print</span>(pi)
+
+<span class="com"># 방식 4: 별칭(alias)</span>
+<span class="kw">import</span> math <span class="kw">as</span> m
+<span class="kw">print</span>(m.pi)</pre>
+
+<h2>🔤 string 모듈</h2>
+<pre class="code"><span class="kw">import</span> string
+
+<span class="com"># capwords: 각 단어 첫 글자 대문자</span>
+<span class="kw">print</span>(string.capwords(<span class="str">"hello world python"</span>))
+<span class="com"># 출력: Hello World Python</span>
+
+<span class="kw">print</span>(string.ascii_lowercase)   <span class="com"># abc...xyz</span>
+<span class="kw">print</span>(string.ascii_uppercase)   <span class="com"># ABC...XYZ</span>
+<span class="kw">print</span>(string.digits)            <span class="com"># 0123456789</span></pre>
+
+<h2>📐 math 모듈 (복습)</h2>
+<pre class="code"><span class="kw">import</span> math
+
+<span class="kw">print</span>(math.pi, math.e)
+<span class="kw">print</span>(math.sqrt(<span class="num">25</span>))         <span class="com"># 5.0</span>
+<span class="kw">print</span>(math.pow(<span class="num">2</span>, <span class="num">10</span>))       <span class="com"># 1024.0</span>
+<span class="kw">print</span>(math.ceil(<span class="num">3.2</span>))         <span class="com"># 4</span>
+<span class="kw">print</span>(math.floor(<span class="num">3.8</span>))        <span class="com"># 3</span>
+<span class="kw">print</span>(math.factorial(<span class="num">5</span>))      <span class="com"># 120</span>
+<span class="kw">print</span>(math.log(math.e))      <span class="com"># 1.0</span>
+<span class="kw">print</span>(math.sin(math.radians(<span class="num">90</span>)))   <span class="com"># 1.0</span></pre>
+
+<h2>📅 datetime 모듈</h2>
+<pre class="code"><span class="kw">from</span> datetime <span class="kw">import</span> date, time, datetime
+
+<span class="com"># 오늘 날짜</span>
+today = date.today()
+<span class="kw">print</span>(today)   <span class="com"># 2026-05-19</span>
+<span class="kw">print</span>(today.year, today.month, today.day)
+
+<span class="com"># 요일 (월=0, 일=6)</span>
+<span class="kw">print</span>(today.weekday())
+
+<span class="com"># 특정 날짜 만들기</span>
+my_bday = date(<span class="num">2003</span>, <span class="num">6</span>, <span class="num">15</span>)
+<span class="kw">print</span>(my_bday)
+
+<span class="com"># 날짜 차이</span>
+diff = today - my_bday
+<span class="kw">print</span>(diff.days)   <span class="com"># 며칠 차이</span></pre>
+
+<table class="tbl">
+<thead><tr><th>weekday() 반환값</th><th>요일</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>월요일</td></tr>
+<tr><td>1</td><td>화요일</td></tr>
+<tr><td>2</td><td>수요일</td></tr>
+<tr><td>3</td><td>목요일</td></tr>
+<tr><td>4</td><td>금요일</td></tr>
+<tr><td>5</td><td>토요일</td></tr>
+<tr><td>6</td><td>일요일</td></tr>
+</tbody>
+</table>
+
+<h2>🖥️ os 모듈</h2>
+<pre class="code"><span class="kw">import</span> os
+
+<span class="kw">print</span>(os.name)   <span class="com"># 'posix' 또는 'nt'</span>
+<span class="kw">print</span>(os.getcwd())   <span class="com"># 현재 디렉터리</span>
+
+<span class="com"># os.path 활용</span>
+filename = <span class="str">"folder/sub/file.txt"</span>
+<span class="kw">print</span>(os.path.split(filename))   <span class="com"># ('folder/sub', 'file.txt')</span>
+<span class="kw">print</span>(os.path.splitext(filename)) <span class="com"># ('folder/sub/file', '.txt')</span>
+<span class="kw">print</span>(os.path.dirname(filename))  <span class="com"># 'folder/sub'</span>
+<span class="kw">print</span>(os.path.basename(filename)) <span class="com"># 'file.txt'</span></pre>
+
+<h2>🧩 사용자 정의 모듈</h2>
+<p>내가 만든 .py 파일을 모듈처럼 import 가능!</p>
+<pre class="code"><span class="com"># fibo.py</span>
+<span class="kw">def</span> <span class="fn">fib</span>(n):
+    <span class="kw">if</span> n <= <span class="num">1</span>:
+        <span class="kw">return</span> n
+    <span class="kw">return</span> <span class="fn">fib</span>(n-<span class="num">1</span>) + <span class="fn">fib</span>(n-<span class="num">2</span>)
+
+<span class="com"># main.py</span>
+<span class="kw">import</span> fibo
+<span class="kw">print</span>(fibo.<span class="fn">fib</span>(<span class="num">10</span>))</pre>
+
+<div class="info-box">
+<strong>💡 if __name__ == "__main__":</strong><br>
+모듈 내부의 테스트 코드가 다른 파일에서 import할 때 자동 실행되지 않도록 막는 패턴
+</div>
+`;
+
+concepts.tuple = `
+<div class="page-header">
+  <div class="page-title">24. Tuple (튜플)</div>
+  <div class="page-subtitle">불변 시퀀스 타입인 튜플을 학습합니다.</div>
+</div>
+
+<h2>📌 Tuple이란?</h2>
+<p>튜플은 <strong>불변(immutable) 리스트</strong>. 소괄호 <code class="inline">( )</code>로 정의하고, <strong>한번 만들면 수정 불가</strong>.</p>
+<pre class="code"><span class="kw">>>></span> t = (<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>)
+<span class="kw">>>></span> t[<span class="num">0</span>]
+<span class="num">1</span>
+<span class="kw">>>></span> t[<span class="num">0</span>] = <span class="num">99</span>
+<span class="kw">TypeError</span>: <span class="str">'tuple' object does not support item assignment</span></pre>
+
+<h2>📋 List vs Tuple</h2>
+<table class="tbl">
+<thead><tr><th></th><th>List</th><th>Tuple</th></tr></thead>
+<tbody>
+<tr><td>괄호</td><td><code class="inline">[ ]</code></td><td><code class="inline">( )</code></td></tr>
+<tr><td>수정 가능</td><td>✅ Yes (mutable)</td><td>❌ No (immutable)</td></tr>
+<tr><td>속도</td><td>느림</td><td>빠름</td></tr>
+<tr><td>메모리</td><td>많이 사용</td><td>적게 사용</td></tr>
+<tr><td>메소드</td><td>많음 (append, sort 등)</td><td>적음 (count, index만)</td></tr>
+<tr><td>용도</td><td>변경되는 데이터</td><td>고정된 데이터 (좌표, 날짜 등)</td></tr>
+</tbody>
+</table>
+
+<h2>🛠️ Tuple 만들기</h2>
+<pre class="code"><span class="kw">>>></span> t1 = (<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>)
+<span class="kw">>>></span> t2 = <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>     <span class="com"># 괄호 없어도 OK</span>
+<span class="kw">>>></span> t3 = ()              <span class="com"># 빈 튜플</span>
+<span class="kw">>>></span> t4 = (<span class="num">1</span>,)            <span class="com"># 원소 1개 → 쉼표 필수!</span>
+<span class="kw">>>></span> t5 = (<span class="num">1</span>)             <span class="com"># 이건 그냥 정수 1!</span>
+<span class="kw">>>></span> type(t4), type(t5)
+(&lt;class <span class="str">'tuple'</span>&gt;, &lt;class <span class="str">'int'</span>&gt;)</pre>
+
+<div class="warn-box">
+<strong>⚠️ 함정:</strong> 원소 1개짜리 튜플은 <strong>쉼표</strong> 필수!<br>
+- <code class="inline">(1,)</code> → 튜플 ✅<br>
+- <code class="inline">(1)</code> → 그냥 정수 ❌
+</div>
+
+<h2>🔄 Tuple ↔ List 변환</h2>
+<pre class="code"><span class="kw">>>></span> t = (<span class="num">3</span>, <span class="num">1</span>, <span class="num">2</span>)
+<span class="kw">>>></span> lst = list(t)
+<span class="kw">>>></span> lst.sort()
+<span class="kw">>>></span> t = tuple(lst)
+<span class="kw">>>></span> t
+(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>)</pre>
+
+<div class="tip-box">
+<strong>💡 응용:</strong> 튜플을 정렬하고 싶으면 → list로 변환 → sort → 다시 tuple로
+</div>
+
+<h2>🎯 튜플 "수정"하기 (실은 새로 만들기)</h2>
+<pre class="code"><span class="kw">>>></span> t = (<span class="str">'a'</span>, <span class="str">'b'</span>, <span class="str">'c'</span>)
+<span class="kw">>>></span> t = (<span class="str">'A'</span>,) + t[<span class="num">1</span>:]   <span class="com"># 새 튜플로 재할당</span>
+<span class="kw">>>></span> t
+(<span class="str">'A'</span>, <span class="str">'b'</span>, <span class="str">'c'</span>)</pre>
+
+<h2>🤝 zip() 함수</h2>
+<p>여러 시퀀스를 짝지어서 튜플 리스트로 만들어요.</p>
+<pre class="code"><span class="kw">>>></span> names = [<span class="str">'A'</span>, <span class="str">'B'</span>, <span class="str">'C'</span>]
+<span class="kw">>>></span> scores = [<span class="num">90</span>, <span class="num">85</span>, <span class="num">95</span>]
+<span class="kw">>>></span> list(zip(names, scores))
+[(<span class="str">'A'</span>, <span class="num">90</span>), (<span class="str">'B'</span>, <span class="num">85</span>), (<span class="str">'C'</span>, <span class="num">95</span>)]
+
+<span class="com"># 길이가 다르면 짧은 쪽에 맞춤</span>
+<span class="kw">>>></span> list(zip([<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>], [<span class="str">'a'</span>,<span class="str">'b'</span>]))
+[(<span class="num">1</span>, <span class="str">'a'</span>), (<span class="num">2</span>, <span class="str">'b'</span>)]</pre>
+
+<h2>🎁 함수의 튜플 반환</h2>
+<pre class="code"><span class="kw">def</span> <span class="fn">get_minmax</span>(lst):
+    <span class="kw">return</span> min(lst), max(lst)   <span class="com"># 튜플 반환</span>
+
+result = <span class="fn">get_minmax</span>([<span class="num">3</span>, <span class="num">1</span>, <span class="num">7</span>, <span class="num">2</span>])
+<span class="kw">print</span>(result)   <span class="com"># (1, 7)</span>
+<span class="kw">print</span>(type(result))   <span class="com"># &lt;class 'tuple'&gt;</span>
+
+<span class="com"># Unpacking</span>
+lo, hi = <span class="fn">get_minmax</span>([<span class="num">3</span>, <span class="num">1</span>, <span class="num">7</span>, <span class="num">2</span>])
+<span class="kw">print</span>(lo, hi)   <span class="com"># 1 7</span></pre>
+`;
+
+concepts.dict = `
+<div class="page-header">
+  <div class="page-title">25-26. Dictionary (딕셔너리)</div>
+  <div class="page-subtitle">키-값 쌍으로 데이터를 저장하는 딕셔너리를 학습합니다.</div>
+</div>
+
+<h2>📌 Dictionary란?</h2>
+<p><strong>키(key) - 값(value) 쌍</strong>으로 데이터를 저장하는 자료구조. 중괄호 <code class="inline">{ }</code> 사용.</p>
+<pre class="code"><span class="kw">>>></span> phone = {<span class="str">'Alice'</span>: <span class="str">'1234'</span>, <span class="str">'Bob'</span>: <span class="str">'5678'</span>}
+<span class="kw">>>></span> phone[<span class="str">'Alice'</span>]
+<span class="str">'1234'</span></pre>
+
+<h2>🛠️ Dictionary 만들기</h2>
+<pre class="code"><span class="com"># 방법 1: 직접</span>
+d = {<span class="str">'a'</span>: <span class="num">1</span>, <span class="str">'b'</span>: <span class="num">2</span>}
+
+<span class="com"># 방법 2: 빈 딕셔너리</span>
+d = {}
+d = dict()
+
+<span class="com"># 방법 3: 튜플 리스트 → dict</span>
+d = dict([(<span class="str">'a'</span>, <span class="num">1</span>), (<span class="str">'b'</span>, <span class="num">2</span>)])
+
+<span class="com"># 방법 4: zip 사용</span>
+d = dict(zip(<span class="str">'abc'</span>, range(<span class="num">3</span>)))   <span class="com"># {'a':0,'b':1,'c':2}</span></pre>
+
+<h2>📝 추가, 수정, 삭제</h2>
+<pre class="code"><span class="kw">>>></span> d = {<span class="str">'a'</span>: <span class="num">1</span>}
+<span class="kw">>>></span> d[<span class="str">'b'</span>] = <span class="num">2</span>          <span class="com"># 추가</span>
+<span class="kw">>>></span> d[<span class="str">'a'</span>] = <span class="num">99</span>         <span class="com"># 수정 (기존 키)</span>
+<span class="kw">>>></span> <span class="kw">del</span> d[<span class="str">'b'</span>]           <span class="com"># 삭제</span>
+<span class="kw">>>></span> d.pop(<span class="str">'a'</span>)           <span class="com"># 제거+반환</span></pre>
+
+<h2>🔍 Dictionary 메소드</h2>
+<table class="tbl">
+<thead><tr><th>메소드</th><th>설명</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">d.keys()</code></td><td>모든 키</td><td><code class="inline">{'a':1,'b':2}.keys()</code> → dict_keys(['a','b'])</td></tr>
+<tr><td><code class="inline">d.values()</code></td><td>모든 값</td><td><code class="inline">{'a':1,'b':2}.values()</code> → dict_values([1,2])</td></tr>
+<tr><td><code class="inline">d.items()</code></td><td>(키, 값) 튜플들</td><td><code class="inline">.items()</code> → dict_items([('a',1),('b',2)])</td></tr>
+<tr><td><code class="inline">d.get(k)</code></td><td>k의 값 (없으면 None)</td><td><code class="inline">d.get('x')</code> → None (에러 X)</td></tr>
+<tr><td><code class="inline">d.get(k, default)</code></td><td>k의 값 (없으면 default)</td><td><code class="inline">d.get('x', 0)</code> → 0</td></tr>
+<tr><td><code class="inline">d.pop(k)</code></td><td>키 제거 + 값 반환</td><td><code class="inline">d.pop('a')</code> → 1</td></tr>
+<tr><td><code class="inline">d.update(d2)</code></td><td>다른 딕셔너리로 업데이트</td><td>키 있으면 덮어쓰기</td></tr>
+<tr><td><code class="inline">len(d)</code></td><td>개수</td><td><code class="inline">len({'a':1,'b':2})</code> → 2</td></tr>
+<tr><td><code class="inline">k in d</code></td><td>키 존재 여부</td><td><code class="inline">'a' in {'a':1}</code> → True</td></tr>
+</tbody>
+</table>
+
+<div class="warn-box">
+<strong>⚠️ d[키] vs d.get(키) 차이:</strong><br>
+- <code class="inline">d['x']</code> — 키 없으면 <strong>KeyError</strong>!<br>
+- <code class="inline">d.get('x')</code> — 키 없으면 <strong>None</strong> 반환 (안전)
+</div>
+
+<h2>🔁 Dictionary 순회</h2>
+<pre class="code">d = {<span class="str">'a'</span>: <span class="num">1</span>, <span class="str">'b'</span>: <span class="num">2</span>, <span class="str">'c'</span>: <span class="num">3</span>}
+
+<span class="com"># 1. 키만</span>
+<span class="kw">for</span> k <span class="kw">in</span> d:
+    <span class="kw">print</span>(k, d[k])
+
+<span class="com"># 2. 키-값 동시 (items 사용)</span>
+<span class="kw">for</span> k, v <span class="kw">in</span> d.items():
+    <span class="kw">print</span>(k, v)
+
+<span class="com"># 3. 값만</span>
+<span class="kw">for</span> v <span class="kw">in</span> d.values():
+    <span class="kw">print</span>(v)</pre>
+
+<h2>🎯 .update() 자세히</h2>
+<pre class="code"><span class="kw">>>></span> sp = {<span class="str">'one'</span>: <span class="str">'uno'</span>, <span class="str">'two'</span>: <span class="str">'dos'</span>}
+<span class="kw">>>></span> extra = {<span class="str">'three'</span>: <span class="str">'tres'</span>, <span class="str">'one'</span>: <span class="str">'UNO'</span>}
+<span class="kw">>>></span> sp.update(extra)
+<span class="kw">>>></span> sp
+{<span class="str">'one'</span>: <span class="str">'UNO'</span>, <span class="str">'two'</span>: <span class="str">'dos'</span>, <span class="str">'three'</span>: <span class="str">'tres'</span>}
+<span class="com"># 'one'은 덮어써짐, 'three'는 새로 추가</span></pre>
+
+<h2>📚 Multi-value Dictionary (값이 리스트)</h2>
+<pre class="code">subjects = {
+    <span class="str">'Kim'</span>: [<span class="str">'Math'</span>, <span class="str">'Science'</span>],
+    <span class="str">'Lee'</span>: [<span class="str">'English'</span>, <span class="str">'Math'</span>],
+    <span class="str">'Park'</span>: [<span class="str">'Korean'</span>]
+}
+
+<span class="kw">print</span>(subjects[<span class="str">'Kim'</span>])   <span class="com"># ['Math', 'Science']</span>
+
+<span class="com"># 'Math' 가르치는 사람 찾기</span>
+<span class="kw">for</span> name, subs <span class="kw">in</span> subjects.items():
+    <span class="kw">if</span> <span class="str">'Math'</span> <span class="kw">in</span> subs:
+        <span class="kw">print</span>(name)
+<span class="com"># Kim
+# Lee</span></pre>
+
+<h2>🧪 실전: PRS Time Scheduler (Review 11)</h2>
+<pre class="code">prs_times = [<span class="str">"Mon1"</span>, <span class="str">"Mon2"</span>, <span class="str">"Tue3"</span>, <span class="str">"Thu2"</span>]
+busy = {
+    <span class="str">"Minji"</span>: [<span class="str">"Mon1"</span>, <span class="str">"Mon2"</span>],
+    <span class="str">"Junho"</span>: [<span class="str">"Mon2"</span>, <span class="str">"Tue3"</span>]
+}
+
+<span class="com"># 모두 가능한 시간 찾기</span>
+<span class="kw">def</span> <span class="fn">find_all_available</span>(times, busy_dict):
+    result = []
+    <span class="kw">for</span> t <span class="kw">in</span> times:
+        all_ok = <span class="kw">True</span>
+        <span class="kw">for</span> person <span class="kw">in</span> busy_dict:
+            <span class="kw">if</span> t <span class="kw">in</span> busy_dict[person]:
+                all_ok = <span class="kw">False</span>
+                <span class="kw">break</span>
+        <span class="kw">if</span> all_ok:
+            result.append(t)
+    <span class="kw">return</span> result</pre>
+`;
+
+// ============================================================
+//  QUESTIONS DATA (to be filled)
+// ============================================================
+const questions = {};
+// ============================================================
+//  QUESTIONS DATA - Python Final Exam Prep
+// ============================================================
+
+// ─── STRING (15) ─────────────────────────────────────────
+questions.string = [
+  {id:'s1', type:'short', prompt:'What is the output?',
+    code:'print("hello".upper())',
+    answer:'HELLO',
+    explanation:'.upper() converts to uppercase.'},
+  {id:'s2', type:'short', prompt:'What is the output?',
+    code:'print("WORLD".lower())',
+    answer:'world',
+    explanation:'.lower() converts to lowercase.'},
+  {id:'s3', type:'short', prompt:'What is the output?',
+    code:'print("hello world".capitalize())',
+    answer:'Hello world',
+    explanation:'.capitalize() makes only the first character uppercase.'},
+  {id:'s4', type:'short', prompt:'What is the output?',
+    code:'print("PyThOn".swapcase())',
+    answer:'pYtHoN',
+    explanation:'.swapcase() flips case of each character.'},
+  {id:'s5', type:'short', prompt:'What is the output?',
+    code:'print("banana".find("na"))',
+    answer:'2',
+    explanation:'.find() returns first index where "na" appears.'},
+  {id:'s6', type:'short', prompt:'What is the output?',
+    code:'print("banana".find("xy"))',
+    answer:'-1',
+    explanation:'.find() returns -1 when substring is not found.'},
+  {id:'s7', type:'short', prompt:'What is the output?',
+    code:'print("banana".count("a"))',
+    answer:'3',
+    explanation:'There are 3 "a" characters in "banana".'},
+  {id:'s8', type:'short', prompt:'What is the output?',
+    code:'print("abcabc".replace("b", "X"))',
+    answer:'aXcaXc',
+    explanation:'.replace(old, new) replaces ALL occurrences by default.'},
+  {id:'s9', type:'short', prompt:'What is the output?',
+    code:'print(len("python"))',
+    answer:'6',
+    explanation:'String length is 6 characters.'},
+  {id:'s10', type:'short', prompt:'What is the output?',
+    code:'print("Python"[1:4])',
+    answer:'yth',
+    explanation:'Slicing [1:4] takes indices 1, 2, 3 (4 excluded).'},
+  {id:'s11', type:'short', prompt:'What is the output?',
+    code:'print("abcdef"[::2])',
+    answer:'ace',
+    explanation:'[::2] takes every 2nd character starting from index 0.'},
+  {id:'s12', type:'short', prompt:'What is the output?',
+    code:'print("abcdef"[::-1])',
+    answer:'fedcba',
+    explanation:'[::-1] reverses the string.'},
+  {id:'s13', type:'mcq', prompt:'What is the output of print("10" < "2")?',
+    options:['True','False','Error','None'],
+    answer:'True',
+    explanation:'Lexicographic comparison: \'1\' (49) < \'2\' (50), so "10" < "2" is True.'},
+  {id:'s14', type:'mcq', prompt:'What is the output of print("ocean" < "sea")?',
+    options:['True','False','Error','None'],
+    answer:'True',
+    explanation:'\'o\' (111) < \'s\' (115), so "ocean" < "sea" is True.'},
+  {id:'s15', type:'mcq', prompt:'What error occurs?',
+    code:'print("abc"[3])',
+    options:['IndexError','KeyError','TypeError','SyntaxError'],
+    answer:'IndexError',
+    explanation:'"abc" has indices 0, 1, 2 only. Index 3 is out of range → IndexError.'},
+  {id:'s16', type:'short', prompt:'What is the output?',
+    code:'print("Hi" * 3)',
+    answer:'HiHiHi',
+    explanation:'String * int = repetition.'},
+  {id:'s17', type:'short', prompt:'What is the output?',
+    code:'print("abc".isalpha())',
+    answer:'True',
+    explanation:'"abc" contains only letters.'},
+  {id:'s18', type:'short', prompt:'What is the output?',
+    code:'print("abc123".isalpha())',
+    answer:'False',
+    explanation:'"abc123" contains digits, so isalpha() returns False.'},
+  {id:'s19', type:'mcq', prompt:'What is "a" in "banana"?',
+    options:['True','False','None','Error'],
+    answer:'True',
+    explanation:'"a" exists in "banana", so result is True.'},
+  {id:'s20', type:'short', prompt:'What is the output?',
+    code:'s = "Python"\nprint(s[2:])',
+    answer:'thon',
+    explanation:'s[2:] takes from index 2 to end.'},
+];
+
+// ─── LIST (16) ─────────────────────────────────────────
+questions.list = [
+  {id:'l1', type:'short', prompt:'What is the output?',
+    code:'print([1,2,3] + [4,5])',
+    answer:'[1, 2, 3, 4, 5]',
+    explanation:'+ concatenates lists.'},
+  {id:'l2', type:'short', prompt:'What is the output?',
+    code:'print([0]*5)',
+    answer:'[0, 0, 0, 0, 0]',
+    explanation:'* repeats list elements.'},
+  {id:'l3', type:'short', prompt:'What is the output?',
+    code:'a = [1,2,3]\na.append(4)\nprint(a)',
+    answer:'[1, 2, 3, 4]',
+    explanation:'.append() adds to the end.'},
+  {id:'l4', type:'short', prompt:'What is the output?',
+    code:'b = [1,2,3]\nb.insert(1, 99)\nprint(b)',
+    answer:'[1, 99, 2, 3]',
+    explanation:'.insert(i, x) inserts x at index i.'},
+  {id:'l5', type:'short', prompt:'What is the output?',
+    code:'c = [1,2,3]\nc.extend([4,5])\nprint(c)',
+    answer:'[1, 2, 3, 4, 5]',
+    explanation:'.extend() adds multiple elements at once.'},
+  {id:'l6', type:'short', prompt:'What is the output?',
+    code:'d = [3,1,2]\nd.sort()\nprint(d)',
+    answer:'[1, 2, 3]',
+    explanation:'.sort() sorts in-place.'},
+  {id:'l7', type:'short', prompt:'What is the output?',
+    code:'e = [1,2,3]\ne.reverse()\nprint(e)',
+    answer:'[3, 2, 1]',
+    explanation:'.reverse() reverses in-place.'},
+  {id:'l8', type:'short', prompt:'What is the output?',
+    code:'f = [1,2,3]\nprint(f.pop())',
+    answer:'3',
+    explanation:'.pop() removes and returns the last element.'},
+  {id:'l9', type:'short', prompt:'What is the output?',
+    code:'g = [1,2,3]\nprint(g.pop(0))',
+    answer:'1',
+    explanation:'.pop(0) removes and returns the element at index 0.'},
+  {id:'l10', type:'short', prompt:'What is the output?',
+    code:'h = [1,2,3,2]\nh.remove(2)\nprint(h)',
+    answer:'[1, 3, 2]',
+    explanation:'.remove(x) removes the FIRST occurrence of x.'},
+  {id:'l11', type:'short', prompt:'What is the output?',
+    code:'print([1,2,3].index(2))',
+    answer:'1',
+    explanation:'.index(x) returns position of x.'},
+  {id:'l12', type:'short', prompt:'What is the output?',
+    code:'print([1,1,2,1].count(1))',
+    answer:'3',
+    explanation:'.count(x) returns number of occurrences of x.'},
+  {id:'l13', type:'short', prompt:'What is the output?',
+    code:'print(sum([1,2,3,4]))',
+    answer:'10',
+    explanation:'sum() adds all elements.'},
+  {id:'l14', type:'short', prompt:'What is the output?',
+    code:'print(max([3,1,5,2]))',
+    answer:'5',
+    explanation:'max() returns the largest element.'},
+  {id:'l15', type:'mcq', prompt:'What is the output?',
+    code:'print([1] in [1,2,3])',
+    options:['True','False','Error','None'],
+    answer:'False',
+    explanation:'⚠️ FUNNY! [1] is a LIST, but [1,2,3] contains integers. Different types → False.'},
+  {id:'l16', type:'mcq', prompt:'What is the output?',
+    code:'print(1 in [1,2,3])',
+    options:['True','False','Error','None'],
+    answer:'True',
+    explanation:'1 is an integer, and [1,2,3] contains integer 1.'},
+  {id:'l17', type:'mcq', prompt:'What is the output?',
+    code:'print([1,2] in [[1,2],[3,4]])',
+    options:['True','False','Error','None'],
+    answer:'True',
+    explanation:'[1,2] is in the list, since the outer list contains lists.'},
+  {id:'l18', type:'short', prompt:'What is the output?',
+    code:'print([1,2,3,4,5][1:4])',
+    answer:'[2, 3, 4]',
+    explanation:'Slicing [1:4] gives indices 1, 2, 3.'},
+  {id:'l19', type:'short', prompt:'What is the output?',
+    code:'print([1,2,3,4,5][::-1])',
+    answer:'[5, 4, 3, 2, 1]',
+    explanation:'[::-1] reverses the list.'},
+  {id:'l20', type:'short', prompt:'What is the output?',
+    code:'matrix = [[1,2,3],[4,5,6],[7,8,9]]\nprint(matrix[1][2])',
+    answer:'6',
+    explanation:'matrix[1] is [4,5,6], then [2] gives 6.'},
+];
+
+// ─── STRING & LIST (17) ─────────────────────────────────
+questions.stringlist = [
+  {id:'sl1', type:'short', prompt:'What is the output?',
+    code:'print(list("hello"))',
+    answer:"['h', 'e', 'l', 'l', 'o']",
+    explanation:'list(str) splits each character into a list.'},
+  {id:'sl2', type:'short', prompt:'What is the output?',
+    code:'print("a,b,c".split(","))',
+    answer:"['a', 'b', 'c']",
+    explanation:'.split(",") divides string at every comma.'},
+  {id:'sl3', type:'short', prompt:'What is the output?',
+    code:'print("Hello world Python".split())',
+    answer:"['Hello', 'world', 'Python']",
+    explanation:'.split() with no argument uses whitespace as delimiter.'},
+  {id:'sl4', type:'short', prompt:'What is the output?',
+    code:'print("-".join(["2026", "04", "20"]))',
+    answer:'2026-04-20',
+    explanation:'.join() joins list elements with a separator.'},
+  {id:'sl5', type:'short', prompt:'What is the output?',
+    code:'print("".join(["a","b","c"]))',
+    answer:'abc',
+    explanation:'Empty string as separator: just concatenates.'},
+  {id:'sl6', type:'short', prompt:'What is the output?',
+    code:'c1 = [1,2,3]\nc2 = c1\nc2[0] = 99\nprint(c1)',
+    answer:'[99, 2, 3]',
+    explanation:'c2 = c1 makes them share memory (shallow). Modifying c2 affects c1.'},
+  {id:'sl7', type:'short', prompt:'What is the output?',
+    code:'from copy import *\nc1 = [1,2,3]\nc2 = deepcopy(c1)\nc2[0] = 99\nprint(c1)',
+    answer:'[1, 2, 3]',
+    explanation:'deepcopy creates independent memory. Original unchanged.'},
+  {id:'sl8', type:'short', prompt:'What is the output?',
+    code:'a = [1,2]\nb = a\nprint(id(a) == id(b))',
+    answer:'True',
+    explanation:'b = a → same memory address, same id.'},
+  {id:'sl9', type:'short', prompt:'What is the output?',
+    code:'from copy import deepcopy\na = [1,2]\nc = deepcopy(a)\nprint(id(a) == id(c))',
+    answer:'False',
+    explanation:'deepcopy → different memory, different id.'},
+  {id:'sl10', type:'short', prompt:'Fill the blank to print "1,2,3":',
+    code:'nums = ["1", "2", "3"]\nprint("___".join(nums))',
+    answer:',',
+    explanation:'Use comma as separator.'},
+  {id:'sl11', type:'mcq', prompt:'Which is INCORRECT?',
+    options:['"a,b".split(",") returns a list','",".join(["a","b"]) returns a string','list("abc") returns ["a","b","c"]','"abc".join(",") returns a list'],
+    answer:'"abc".join(",") returns a list',
+    explanation:'.join() returns a string, not a list. Also "abc".join(",") would fail.'},
+  {id:'sl12', type:'short', prompt:'What is the output?',
+    code:'s = "Python is great"\nwords = s.split()\nprint(len(words))',
+    answer:'3',
+    explanation:'split() creates 3 words: "Python", "is", "great".'},
+  {id:'sl13', type:'short', prompt:'What is the output?',
+    code:'print(",".join(["1","2","3"]))',
+    answer:'1,2,3',
+    explanation:'.join() with "," produces "1,2,3".'},
+  {id:'sl14', type:'short', prompt:'What is the output?',
+    code:'a = [1, 2, 3]\nb = a\nc = a.copy()\nb.append(4)\nprint(a, c)',
+    answer:'[1, 2, 3, 4] [1, 2, 3]',
+    explanation:'b = a shares memory (a changes too). c = a.copy() is independent.'},
+  {id:'sl15', type:'short', prompt:'What is the output?',
+    code:'print("2026-04-20".split("-"))',
+    answer:"['2026', '04', '20']",
+    explanation:'split by "-" creates 3 elements.'},
+];
+
+// ─── FUNCTION (18, 19) ─────────────────────────────────
+questions.function = [
+  {id:'f1', type:'short', prompt:'What is the output?',
+    code:'print(abs(-5))',
+    answer:'5',
+    explanation:'abs() returns absolute value.'},
+  {id:'f2', type:'short', prompt:'What is the output?',
+    code:'print(round(3.7))',
+    answer:'4',
+    explanation:'round(3.7) rounds to nearest integer = 4.'},
+  {id:'f3', type:'short', prompt:'What is the output?',
+    code:'print(round(3.14159, 2))',
+    answer:'3.14',
+    explanation:'round(x, n) rounds to n decimal places.'},
+  {id:'f4', type:'short', prompt:'What is the output?',
+    code:'print(chr(65))',
+    answer:'A',
+    explanation:'chr(65) returns character at Unicode 65 = "A".'},
+  {id:'f5', type:'short', prompt:'What is the output?',
+    code:'print(ord("A"))',
+    answer:'65',
+    explanation:'ord("A") returns Unicode value of "A" = 65.'},
+  {id:'f6', type:'short', prompt:'What is the output?',
+    code:'print(sum([1,2,3,4,5]))',
+    answer:'15',
+    explanation:'sum of 1 to 5 is 15.'},
+  {id:'f7', type:'short', prompt:'What is the output?',
+    code:'print(max(1, 5, 3, 2))',
+    answer:'5',
+    explanation:'max() with multiple args returns the largest.'},
+  {id:'f8', type:'short', prompt:'What is the output?',
+    code:'print(sorted([3,1,4,1,5,9,2,6]))',
+    answer:'[1, 1, 2, 3, 4, 5, 6, 9]',
+    explanation:'sorted() returns a new sorted list.'},
+  {id:'f9', type:'short', prompt:'What is the output?',
+    code:'import math\nprint(math.sqrt(25))',
+    answer:'5.0',
+    explanation:'math.sqrt always returns float.'},
+  {id:'f10', type:'short', prompt:'What is the output?',
+    code:'import math\nprint(math.pow(2, 10))',
+    answer:'1024.0',
+    explanation:'math.pow returns float.'},
+  {id:'f11', type:'short', prompt:'What is the output?',
+    code:'import math\nprint(math.ceil(3.2))',
+    answer:'4',
+    explanation:'math.ceil rounds up to 4.'},
+  {id:'f12', type:'short', prompt:'What is the output?',
+    code:'import math\nprint(math.floor(3.8))',
+    answer:'3',
+    explanation:'math.floor rounds down to 3.'},
+  {id:'f13', type:'short', prompt:'What is the output?',
+    code:'import math\nprint(math.factorial(5))',
+    answer:'120',
+    explanation:'5! = 5×4×3×2×1 = 120.'},
+  {id:'f14', type:'short', prompt:'What is the output?',
+    code:'def f(x, y):\n    return x + y\nprint(f(3, 5))',
+    answer:'8',
+    explanation:'Function returns sum.'},
+  {id:'f15', type:'short', prompt:'What is the output?',
+    code:'def f():\n    return 1, 2, 3\nprint(type(f()))',
+    answer:"<class 'tuple'>",
+    explanation:'Multiple return values are packed as a tuple.'},
+  {id:'f16', type:'short', prompt:'What is the output?',
+    code:'def f():\n    pass\nprint(f())',
+    answer:'None',
+    explanation:'A function without explicit return returns None.'},
+  {id:'f17', type:'short', prompt:'What is the output?',
+    code:'x = 10\ndef f():\n    x = 99\nf()\nprint(x)',
+    answer:'10',
+    explanation:'Inside f(), x = 99 creates a new local variable. Global x unchanged.'},
+  {id:'f18', type:'short', prompt:'What is the output?',
+    code:'x = 10\ndef f():\n    global x\n    x = 99\nf()\nprint(x)',
+    answer:'99',
+    explanation:'global keyword allows modifying the global variable.'},
+  {id:'f19', type:'short', prompt:'Fill the blank so the function returns the average:',
+    code:'def avg(lst):\n    return ___ / len(lst)',
+    answer:'sum(lst)',
+    explanation:'sum / count = average.'},
+  {id:'f20', type:'short', prompt:'What is the output?',
+    code:'def f(n):\n    if n > 0:\n        return "pos"\n    return "neg"\nprint(f(5))',
+    answer:'pos',
+    explanation:'n=5 > 0, returns "pos".'},
+];
+
+// ─── RANDOM (20) ─────────────────────────────────────────
+questions.random = [
+  {id:'r1', type:'mcq', prompt:'Which function picks ONE random element from a list?',
+    options:['random.uniform()','random.randrange()','random.choice()','random.sample()'],
+    answer:'random.choice()',
+    explanation:'random.choice(seq) returns a single random element.'},
+  {id:'r2', type:'mcq', prompt:'Which picks 3 unique values from a list?',
+    options:['random.choice(list, 3)','random.sample(list, 3)','random.uniform(list, 3)','random.randrange(list, 3)'],
+    answer:'random.sample(list, 3)',
+    explanation:'random.sample(seq, n) returns n unique elements.'},
+  {id:'r3', type:'mcq', prompt:'Which generates a random FLOAT between 1 and 2?',
+    options:['random.randrange(1, 2)','random.uniform(1, 2)','random.choice(1, 2)','random.sample(1, 2)'],
+    answer:'random.uniform(1, 2)',
+    explanation:'random.uniform(a, b) returns a random float in [a, b].'},
+  {id:'r4', type:'mcq', prompt:'What does random.randrange(1, 10) return?',
+    options:['Random integer from 1 to 10 inclusive','Random integer from 1 to 9','Random float from 1 to 10','Always 5'],
+    answer:'Random integer from 1 to 9',
+    explanation:'randrange(start, stop) excludes stop, so range is 1 to 9.'},
+  {id:'r5', type:'mcq', prompt:'Which is WRONG?',
+    options:['random.shuffle(list) modifies the list in-place','random.sample picks duplicates','random.choice returns one element','random.seed initializes the generator'],
+    answer:'random.sample picks duplicates',
+    explanation:'random.sample picks UNIQUE elements (no duplicates).'},
+  {id:'r6', type:'short', prompt:'Fill the blank:',
+    code:'import random\nfruits = ["apple", "banana", "cherry"]\n# pick one fruit\nprint(random._______(fruits))',
+    answer:'choice',
+    explanation:'random.choice(fruits) picks one random fruit.'},
+  {id:'r7', type:'short', prompt:'Fill the blank:',
+    code:'import random\n# integer in range 1~6\nd = random._______(1, 7)',
+    answer:'randrange',
+    explanation:'randrange(1, 7) gives integers 1~6.'},
+  {id:'r8', type:'mcq', prompt:'What does random.shuffle() return?',
+    options:['New shuffled list','Original list shuffled','None','Single element'],
+    answer:'None',
+    explanation:'shuffle modifies the list in-place and returns None.'},
+  {id:'r9', type:'short', prompt:'Fill the blank to pick 2 unique items:',
+    code:'import random\nnums = [1, 2, 3, 4, 5]\nresult = random._______(nums, 2)',
+    answer:'sample',
+    explanation:'random.sample(nums, 2) picks 2 unique items.'},
+  {id:'r10', type:'short', prompt:'What import statement is needed for random functions?',
+    answer:'import random',
+    explanation:'Must import the random module.'},
+];
+
+// ─── MODULE (22, 23) ─────────────────────────────────────
+questions.module = [
+  {id:'m1', type:'short', prompt:'What is the output?',
+    code:'import string\nprint(string.capwords("hello world python"))',
+    answer:'Hello World Python',
+    explanation:'capwords capitalizes first letter of each word.'},
+  {id:'m2', type:'short', prompt:'What is the output?',
+    code:'import math\nprint(math.pi > 3)',
+    answer:'True',
+    explanation:'math.pi ≈ 3.14159, which is > 3.'},
+  {id:'m3', type:'short', prompt:'What is the output?',
+    code:'import math\nprint(math.fabs(-7))',
+    answer:'7.0',
+    explanation:'math.fabs returns absolute value as float.'},
+  {id:'m4', type:'short', prompt:'What weekday number is Monday?',
+    answer:'0',
+    explanation:'datetime.weekday(): 0=Monday, 6=Sunday.'},
+  {id:'m5', type:'short', prompt:'What weekday number is Sunday?',
+    answer:'6',
+    explanation:'datetime.weekday(): 0=Monday, 6=Sunday.'},
+  {id:'m6', type:'short', prompt:'What is the output?',
+    code:'from datetime import date\nd = date(2026, 5, 19)  # Tuesday\nprint(d.weekday())',
+    answer:'1',
+    explanation:'Tuesday = 1 (Mon=0, Tue=1, ..., Sun=6).'},
+  {id:'m7', type:'mcq', prompt:'Which is NOT a Python module?',
+    options:['math','random','datetime','ossys'],
+    answer:'ossys',
+    explanation:'os and sys are separate modules. "ossys" is not real.'},
+  {id:'m8', type:'mcq', prompt:'Which import is correct for using pi?',
+    options:['import pi','import math','from math','from math import pi'],
+    answer:'from math import pi',
+    explanation:'You need to import pi from math module.'},
+  {id:'m9', type:'short', prompt:'What is the output?',
+    code:'import os\nprint(os.path.basename("a/b/c.py"))',
+    answer:'c.py',
+    explanation:'basename returns just the filename.'},
+  {id:'m10', type:'short', prompt:'What is the output?',
+    code:'import os\nprint(os.path.splitext("file.txt"))',
+    answer:"('file', '.txt')",
+    explanation:'splitext separates filename and extension.'},
+  {id:'m11', type:'mcq', prompt:'What does `if __name__ == "__main__":` do?',
+    options:['Run only when imported','Run only when executed directly','Never run','Always run'],
+    answer:'Run only when executed directly',
+    explanation:'This block runs only when the file is run directly, not when imported as a module.'},
+  {id:'m12', type:'short', prompt:'Fill the blank:',
+    code:'_____ math\nprint(math.pi)',
+    answer:'import',
+    explanation:'import math loads the module.'},
+];
+
+// ─── TUPLE (24) ─────────────────────────────────────────
+questions.tuple = [
+  {id:'tu1', type:'short', prompt:'What is the output?',
+    code:'t = (1, 2, 3)\nprint(t[0])',
+    answer:'1',
+    explanation:'Tuples support indexing, t[0] = 1.'},
+  {id:'tu2', type:'short', prompt:'What is the output?',
+    code:'t = (1, 2, 3)\nprint(t[1:])',
+    answer:'(2, 3)',
+    explanation:'Slicing works on tuples too.'},
+  {id:'tu3', type:'short', prompt:'What is the output?',
+    code:'t1 = (1, 2)\nt2 = (3, 4)\nprint(t1 + t2)',
+    answer:'(1, 2, 3, 4)',
+    explanation:'+ concatenates tuples.'},
+  {id:'tu4', type:'short', prompt:'What is the output?',
+    code:'print((1, 2) * 3)',
+    answer:'(1, 2, 1, 2, 1, 2)',
+    explanation:'* repeats tuple elements.'},
+  {id:'tu5', type:'mcq', prompt:'What error occurs?',
+    code:'t = (1, 2, 3)\nt[0] = 99',
+    options:['IndexError','TypeError','KeyError','SyntaxError'],
+    answer:'TypeError',
+    explanation:'Tuples are immutable. Trying to modify raises TypeError.'},
+  {id:'tu6', type:'short', prompt:'What is the output?',
+    code:'print(type((1,)))',
+    answer:"<class 'tuple'>",
+    explanation:'(1,) with comma is a tuple.'},
+  {id:'tu7', type:'short', prompt:'What is the output?',
+    code:'print(type((1)))',
+    answer:"<class 'int'>",
+    explanation:'(1) without comma is just an integer. Tuple needs comma!'},
+  {id:'tu8', type:'short', prompt:'What is the output?',
+    code:'t = (3, 1, 2)\nlst = list(t)\nlst.sort()\nprint(tuple(lst))',
+    answer:'(1, 2, 3)',
+    explanation:'Convert to list, sort, convert back to tuple.'},
+  {id:'tu9', type:'short', prompt:'What is the output?',
+    code:'print(list(zip([1,2,3], ["a","b","c"])))',
+    answer:"[(1, 'a'), (2, 'b'), (3, 'c')]",
+    explanation:'zip pairs elements as tuples.'},
+  {id:'tu10', type:'short', prompt:'What is the output?',
+    code:'print(list(zip([1,2,3], ["a","b"])))',
+    answer:"[(1, 'a'), (2, 'b')]",
+    explanation:'zip uses the SHORTER sequence length.'},
+  {id:'tu11', type:'short', prompt:'What is the output?',
+    code:'def f():\n    return 1, 2\nresult = f()\nprint(type(result))',
+    answer:"<class 'tuple'>",
+    explanation:'Multiple return values are packed as a tuple.'},
+  {id:'tu12', type:'short', prompt:'What is the output?',
+    code:'a, b = (10, 20)\nprint(b)',
+    answer:'20',
+    explanation:'Tuple unpacking: a=10, b=20.'},
+  {id:'tu13', type:'short', prompt:'What is the output?',
+    code:'t = (1, 2, 3, 4, 5)\nprint(len(t))',
+    answer:'5',
+    explanation:'len() works on tuples too.'},
+  {id:'tu14', type:'short', prompt:'What is the output?',
+    code:'t = (1, 2, 3)\nprint(2 in t)',
+    answer:'True',
+    explanation:'in operator works on tuples.'},
+  {id:'tu15', type:'mcq', prompt:'Which is INCORRECT about tuples?',
+    options:['Tuples use parentheses ()','Tuples are immutable','Tuples can be sliced','Tuples have .append() method'],
+    answer:'Tuples have .append() method',
+    explanation:'Tuples are immutable, no .append(). Use list for that.'},
+];
+
+// ─── DICTIONARY (25, 26) ─────────────────────────────────
+questions.dict = [
+  {id:'di1', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2}\nprint(d["a"])',
+    answer:'1',
+    explanation:'Access value by key.'},
+  {id:'di2', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2}\nprint(d.get("a"))',
+    answer:'1',
+    explanation:'.get(key) returns value (safer than [key]).'},
+  {id:'di3', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1}\nprint(d.get("x"))',
+    answer:'None',
+    explanation:'.get() returns None if key missing (no error).'},
+  {id:'di4', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1}\nprint(d.get("x", 0))',
+    answer:'0',
+    explanation:'.get(key, default) returns default if key missing.'},
+  {id:'di5', type:'mcq', prompt:'What error occurs?',
+    code:'d = {"a": 1}\nprint(d["x"])',
+    options:['IndexError','KeyError','TypeError','None'],
+    answer:'KeyError',
+    explanation:'Direct access [key] raises KeyError if missing.'},
+  {id:'di6', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2, "c": 3}\nprint(len(d))',
+    answer:'3',
+    explanation:'len() returns number of keys.'},
+  {id:'di7', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2}\nprint("a" in d)',
+    answer:'True',
+    explanation:'in checks if key exists in dict.'},
+  {id:'di8', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2}\nprint(list(d.keys()))',
+    answer:"['a', 'b']",
+    explanation:'.keys() returns dict_keys, convert to list to see.'},
+  {id:'di9', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2}\nprint(list(d.values()))',
+    answer:'[1, 2]',
+    explanation:'.values() returns dict_values.'},
+  {id:'di10', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2}\nprint(list(d.items()))',
+    answer:"[('a', 1), ('b', 2)]",
+    explanation:'.items() returns key-value tuples.'},
+  {id:'di11', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2}\nprint(d.pop("a"))',
+    answer:'1',
+    explanation:'.pop(key) removes the key and returns its value.'},
+  {id:'di12', type:'short', prompt:'What is the output?',
+    code:'sp = {"one": "uno", "two": "dos"}\nsp.update({"one": "UNO", "three": "tres"})\nprint(sp)',
+    answer:"{'one': 'UNO', 'two': 'dos', 'three': 'tres'}",
+    explanation:'.update() overwrites existing keys, adds new ones.'},
+  {id:'di13', type:'short', prompt:'What is the output?',
+    code:'print(dict([("a",1), ("b",2)]))',
+    answer:"{'a': 1, 'b': 2}",
+    explanation:'dict() converts list of tuples to dictionary.'},
+  {id:'di14', type:'short', prompt:'What is the output?',
+    code:'print(dict(zip("abc", [1,2,3])))',
+    answer:"{'a': 1, 'b': 2, 'c': 3}",
+    explanation:'zip + dict combines two sequences into a dict.'},
+  {id:'di15', type:'short', prompt:'What is the output?',
+    code:'subs = {"Kim": ["Math", "Sci"], "Lee": ["Eng"]}\nprint(subs["Kim"])',
+    answer:"['Math', 'Sci']",
+    explanation:'Dict values can be lists (multi-value).'},
+  {id:'di16', type:'short', prompt:'What is the output?',
+    code:'subs = {"Kim": ["Math", "Sci"], "Lee": ["Eng"]}\nprint("Math" in subs["Kim"])',
+    answer:'True',
+    explanation:'Check if Math is in Kim\'s subject list.'},
+  {id:'di17', type:'mcq', prompt:'Which is the SAFEST way to access dict values?',
+    options:['d[key]','d.get(key)','d.access(key)','d.find(key)'],
+    answer:'d.get(key)',
+    explanation:'.get() returns None instead of KeyError when key missing.'},
+  {id:'di18', type:'short', prompt:'What is the output?',
+    code:'d = {"x": 10}\nd["x"] = 99\nd["y"] = 20\nprint(d)',
+    answer:"{'x': 99, 'y': 20}",
+    explanation:'d[key] = value updates existing or adds new.'},
+  {id:'di19', type:'short', prompt:'Count occurrences. What is the output?',
+    code:'words = ["a", "b", "a", "c", "b", "a"]\ncount = {}\nfor w in words:\n    count[w] = count.get(w, 0) + 1\nprint(count)',
+    answer:"{'a': 3, 'b': 2, 'c': 1}",
+    explanation:'Common pattern: use .get(w, 0) to handle missing keys.'},
+  {id:'di20', type:'short', prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2, "c": 3}\ntotal = 0\nfor v in d.values():\n    total += v\nprint(total)',
+    answer:'6',
+    explanation:'Sum all values: 1+2+3 = 6.'},
+];
+
+// ─── INTEGRATED (종합) ───────────────────────────────────
+questions.integrated = [
+  {id:'i1', type:'short', prompt:'What is the output?',
+    code:'s = "Python"\nprint(s[1:-1])',
+    answer:'ytho',
+    explanation:'[1:-1] excludes first and last characters.'},
+  {id:'i2', type:'short', prompt:'What is the output?',
+    code:'a = [1, 2, 3]\nb = a * 2\nprint(b)',
+    answer:'[1, 2, 3, 1, 2, 3]',
+    explanation:'List * int repeats the elements.'},
+  {id:'i3', type:'short', prompt:'What is the output?',
+    code:'s = "a b c d"\nlst = s.split()\nprint(len(lst))',
+    answer:'4',
+    explanation:'split() creates 4 words.'},
+  {id:'i4', type:'short', prompt:'What is the output?',
+    code:'d = {1: "one", 2: "two"}\nprint(d[1] + " " + d[2])',
+    answer:'one two',
+    explanation:'String concatenation with dict values.'},
+  {id:'i5', type:'short', prompt:'What is the output?',
+    code:'t = (1, 2, 3)\nlst = list(t)\nlst.append(4)\nprint(tuple(lst))',
+    answer:'(1, 2, 3, 4)',
+    explanation:'Convert tuple → list → modify → tuple.'},
+  {id:'i6', type:'short', prompt:'What is the output?',
+    code:'def f(lst):\n    return min(lst), max(lst)\nresult = f([3, 1, 7, 2, 5])\nprint(result)',
+    answer:'(1, 7)',
+    explanation:'Multiple return values are a tuple: (min, max).'},
+  {id:'i7', type:'short', prompt:'What is the output?',
+    code:'nums = [1, 2, 3, 4, 5]\nsquares = []\nfor n in nums:\n    squares.append(n ** 2)\nprint(squares)',
+    answer:'[1, 4, 9, 16, 25]',
+    explanation:'Each number squared.'},
+  {id:'i8', type:'short', prompt:'What is the output?',
+    code:'s = "Hello"\ncount = 0\nfor c in s:\n    if c.isupper():\n        count += 1\nprint(count)',
+    answer:'1',
+    explanation:'Only "H" is uppercase.'},
+  {id:'i9', type:'short', prompt:'What is the output?',
+    code:'d = {"a": [1,2], "b": [3,4]}\ntotal = 0\nfor v in d.values():\n    for x in v:\n        total += x\nprint(total)',
+    answer:'10',
+    explanation:'Sum all values in all lists: 1+2+3+4 = 10.'},
+  {id:'i10', type:'short', prompt:'What is the output?',
+    code:'def count_vowels(s):\n    vowels = "aeiou"\n    c = 0\n    for ch in s:\n        if ch in vowels:\n            c += 1\n    return c\nprint(count_vowels("hello"))',
+    answer:'2',
+    explanation:'"hello" has e, o = 2 vowels.'},
+  {id:'i11', type:'short', prompt:'What is the output?',
+    code:'a = [1, 2, 3]\nb = a.copy()\nb.append(4)\nprint(a, b)',
+    answer:'[1, 2, 3] [1, 2, 3, 4]',
+    explanation:'.copy() creates a shallow copy, so a is unchanged.'},
+  {id:'i12', type:'short', prompt:'What is the output?',
+    code:'print("apple,banana,cherry".split(",")[1])',
+    answer:'banana',
+    explanation:'split creates ["apple","banana","cherry"], [1] is "banana".'},
+  {id:'i13', type:'mcq', prompt:'What error occurs?',
+    code:'lst = [1, 2, 3]\nprint(lst.sort())',
+    options:['Prints sorted list','Prints None','TypeError','SyntaxError'],
+    answer:'Prints None',
+    explanation:'.sort() modifies in-place and returns None.'},
+  {id:'i14', type:'short', prompt:'What is the output?',
+    code:'lst = ["A", "b", "C", "d"]\nupper_count = 0\nfor x in lst:\n    if x.isupper():\n        upper_count += 1\nprint(upper_count)',
+    answer:'2',
+    explanation:'"A" and "C" are uppercase.'},
+  {id:'i15', type:'short', prompt:'What is the output?',
+    code:'nums = [10, 20, 30, 40, 50]\nresult = []\nfor i in range(len(nums)):\n    if i % 2 == 0:\n        result.append(nums[i])\nprint(result)',
+    answer:'[10, 30, 50]',
+    explanation:'Even indices (0, 2, 4): 10, 30, 50.'},
+];
+
+// ─── MOCK EXAM 1: 종합 (실제 시험 형식) ─────────────────
+questions.mock1 = [
+  // 객관식 (10문항 × 0.5 = 5점)
+  {id:'mk1_1', type:'mcq', points:0.5, prompt:'What is the data type of (1, 2, 3)?',
+    options:['list','tuple','set','dict'],
+    answer:'tuple',
+    explanation:'Parentheses define a tuple.'},
+  {id:'mk1_2', type:'mcq', points:0.5, prompt:'Which is the output?',
+    code:'print("Python"[2:5])',
+    options:['Pyth','tho','ytho','thon'],
+    answer:'tho',
+    explanation:'Indices 2,3,4 (5 excluded): t, h, o.'},
+  {id:'mk1_3', type:'mcq', points:0.5, prompt:'Which is the output?',
+    code:'print([1,2,3].count(1))',
+    options:['1','2','3','0'],
+    answer:'1',
+    explanation:'There is one "1" in the list.'},
+  {id:'mk1_4', type:'mcq', points:0.5, prompt:'Which is INCORRECT?',
+    options:['Lists are mutable','Tuples are immutable','Dict keys must be unique','Strings are mutable'],
+    answer:'Strings are mutable',
+    explanation:'Strings are IMMUTABLE in Python.'},
+  {id:'mk1_5', type:'mcq', points:0.5, prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2}\nprint(d.get("c", 99))',
+    options:['None','99','KeyError','0'],
+    answer:'99',
+    explanation:'.get(k, default) returns default if key missing.'},
+  {id:'mk1_6', type:'mcq', points:0.5, prompt:'What is random.choice([1,2,3])?',
+    options:['Single random element','List of random elements','Always 1','Error'],
+    answer:'Single random element',
+    explanation:'choice returns ONE element from the sequence.'},
+  {id:'mk1_7', type:'mcq', points:0.5, prompt:'What is the output of print((1) + (2))?',
+    options:['(3,)','3','(1, 2)','TypeError'],
+    answer:'3',
+    explanation:'(1) and (2) are just integers, not tuples. (1,) would be a tuple.'},
+  {id:'mk1_8', type:'mcq', points:0.5, prompt:'What is the output?',
+    code:'print(len("hello world"))',
+    options:['10','11','12','2'],
+    answer:'11',
+    explanation:'Including the space: 11 characters.'},
+  {id:'mk1_9', type:'mcq', points:0.5, prompt:'Which is the output?',
+    code:'print(math.ceil(5.1))',
+    options:['5','5.1','6','5.0'],
+    answer:'6',
+    explanation:'math.ceil rounds up to 6.'},
+  {id:'mk1_10', type:'mcq', points:0.5, prompt:'Which method returns dict items as tuples?',
+    options:['.keys()','.values()','.items()','.get()'],
+    answer:'.items()',
+    explanation:'.items() returns (key, value) tuples.'},
+
+  // 빈칸 채우기 (4문항 × 1 = 4점)
+  {id:'mk1_11', type:'short', points:1, prompt:'Fill the blank to print "a-b-c":',
+    code:'lst = ["a", "b", "c"]\nprint("___".join(lst))',
+    answer:'-',
+    explanation:'Use "-" as separator.'},
+  {id:'mk1_12', type:'short', points:1, prompt:'Fill the blank to get last 2 elements:',
+    code:'lst = [10, 20, 30, 40, 50]\nprint(lst[___])',
+    answer:'-2:',
+    acceptedAnswers:['3:','-2:'],
+    explanation:'lst[-2:] or lst[3:] gives [40, 50].'},
+  {id:'mk1_13', type:'short', points:1, prompt:'Fill the blank to convert tuple to list and sort:',
+    code:'t = (3, 1, 2)\nlst = ___(t)\nlst.sort()\nprint(lst)',
+    answer:'list',
+    explanation:'list(t) converts tuple to list.'},
+  {id:'mk1_14', type:'short', points:1, prompt:'Fill the blank: math module function for square root:',
+    code:'import math\nprint(math._____(16))',
+    answer:'sqrt',
+    explanation:'math.sqrt(16) = 4.0.'},
+
+  // 서술형 (4문항 × 1 = 4점)
+  {id:'mk1_15', type:'short', points:1, prompt:'What error occurs and why? (Write exact error class name)',
+    code:'d = {"a": 1, "b": 2}\nprint(d["c"])',
+    answer:'KeyError',
+    explanation:'KeyError because "c" is not a key in the dictionary. Use .get() to avoid this.'},
+  {id:'mk1_16', type:'short', points:1, prompt:'Which is bigger and why? "apple" vs "banana"?',
+    answer:'banana',
+    acceptedAnswers:['banana is bigger', '"banana"', 'banana > apple'],
+    explanation:'"banana" is bigger. Lexicographic: \'a\'(97) < \'b\'(98), so "apple" < "banana".'},
+  {id:'mk1_17', type:'short', points:1, prompt:'What is the output and explanation?',
+    code:'def f():\n    return 10, 20\nresult = f()\nprint(type(result))',
+    answer:"<class 'tuple'>",
+    explanation:'Multiple return values are packed as a tuple.'},
+  {id:'mk1_18', type:'short', points:1, prompt:'Why is the output False?',
+    code:'alist = [1, 2, 3]\nprint([1] in alist)',
+    answer:'False',
+    explanation:'[1] is a LIST, but alist contains integers. The list [1] is not in the list of integers.'},
+
+  // 코딩 (3문항 × 2 = 6점)
+  {id:'mk1_19', type:'long', points:2, prompt:'Write a function that takes a list of strings and returns a NEW list with all strings in uppercase. Then call the function.',
+    answer:'def to_upper(lst):\n    result = []\n    for s in lst:\n        result.append(s.upper())\n    return result\n\nprint(to_upper(["apple", "banana"]))',
+    explanation:'Loop through, use .upper(), append to new list, return.'},
+  {id:'mk1_20', type:'long', points:2, prompt:'Write a function that takes a dictionary {name: score} and returns the name with the highest score.',
+    answer:'def top_student(d):\n    max_name = ""\n    max_score = -1\n    for name, score in d.items():\n        if score > max_score:\n            max_score = score\n            max_name = name\n    return max_name',
+    explanation:'Iterate d.items(), track max score and corresponding name.'},
+  {id:'mk1_21', type:'long', points:2, prompt:'Write a program that asks for a password, randomly generates a length 8~12 password from chars a-z + 0-9, and prints it.',
+    answer:'import random\nimport string\nchars = string.ascii_lowercase + string.digits\nlength = random.randrange(8, 13)\npw = ""\nfor _ in range(length):\n    pw += random.choice(chars)\nprint(pw)',
+    explanation:'Use random.randrange for length, random.choice for each char.'},
+
+  // 1점짜리 1개
+  {id:'mk1_22', type:'short', points:1, prompt:'What is the output?',
+    code:'def func(lst):\n    return [x*2 for x in lst if x > 0]\nprint(func([-2, 1, -3, 4]))',
+    answer:'[2, 8]',
+    explanation:'List comprehension: filter positive, then double. 1*2=2, 4*2=8.'},
+];
+
+// ─── MOCK EXAM 2: 트레이싱 중심 ──────────────────────────
+questions.mock2 = [
+  {id:'mk2_1', type:'short', points:1, prompt:'What is the output?',
+    code:'s = "Programming"\nprint(s[2:8:2])',
+    answer:'orm',
+    explanation:'Indices 2, 4, 6 → o, r, m.'},
+  {id:'mk2_2', type:'short', points:1, prompt:'What is the output?',
+    code:'lst = [1, 2, 3, 4, 5]\nlst[1:3] = [20, 30, 40]\nprint(lst)',
+    answer:'[1, 20, 30, 40, 4, 5]',
+    explanation:'Slice assignment replaces lst[1:3] (= [2,3]) with [20,30,40].'},
+  {id:'mk2_3', type:'short', points:1, prompt:'What is the output?',
+    code:'words = "I love Python".split()\nprint(words[-1])',
+    answer:'Python',
+    explanation:'split → ["I","love","Python"]. [-1] is last → "Python".'},
+  {id:'mk2_4', type:'short', points:1, prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2, "c": 3}\ntotal = 0\nfor k in d:\n    total += d[k]\nprint(total)',
+    answer:'6',
+    explanation:'Iterating dict gives keys. Sum values via d[k].'},
+  {id:'mk2_5', type:'short', points:1, prompt:'What is the output?',
+    code:'nums = [3, 1, 4, 1, 5, 9, 2, 6]\nprint(sorted(nums)[3])',
+    answer:'3',
+    explanation:'sorted → [1,1,2,3,4,5,6,9]. Index 3 is 3.'},
+  {id:'mk2_6', type:'short', points:1, prompt:'What is the output?',
+    code:'t = (1, 2, 3)\na, b, c = t\nprint(a + c)',
+    answer:'4',
+    explanation:'Tuple unpacking: a=1, b=2, c=3. 1+3=4.'},
+  {id:'mk2_7', type:'short', points:1, prompt:'What is the output?',
+    code:'def f(x, y=10):\n    return x + y\nprint(f(5))',
+    answer:'15',
+    explanation:'Default parameter y=10. f(5) → 5+10=15.'},
+  {id:'mk2_8', type:'short', points:1, prompt:'What is the output?',
+    code:'lst = ["apple", "banana", "cherry"]\nresult = []\nfor s in lst:\n    if "a" in s:\n        result.append(s)\nprint(result)',
+    answer:"['apple', 'banana']",
+    explanation:'"a" is in "apple" and "banana", not in "cherry".'},
+  {id:'mk2_9', type:'short', points:1, prompt:'What is the output?',
+    code:'nums = [10, 20, 30]\nresult = []\nfor i in range(len(nums)):\n    result.append((i, nums[i]))\nprint(result)',
+    answer:'[(0, 10), (1, 20), (2, 30)]',
+    explanation:'Manual enumeration: (index, value) tuples.'},
+  {id:'mk2_10', type:'short', points:1, prompt:'What is the output?',
+    code:'d = {}\nfor c in "hello":\n    d[c] = d.get(c, 0) + 1\nprint(d["l"])',
+    answer:'2',
+    explanation:'Counting chars. "l" appears 2 times in "hello".'},
+  {id:'mk2_11', type:'short', points:1, prompt:'What is the output?',
+    code:'def power(n, e=2):\n    return n ** e\nprint(power(3), power(3, 3))',
+    answer:'9 27',
+    explanation:'power(3) → 3**2=9. power(3,3) → 3**3=27.'},
+  {id:'mk2_12', type:'short', points:1, prompt:'What is the output?',
+    code:'from copy import deepcopy\noriginal = [[1, 2], [3, 4]]\ncopy_ref = original\ncopy_deep = deepcopy(original)\ncopy_ref[0][0] = 99\nprint(original[0][0], copy_deep[0][0])',
+    answer:'99 1',
+    explanation:'copy_ref shares memory (changes original). copy_deep is independent.'},
+  {id:'mk2_13', type:'short', points:1, prompt:'What is the output?',
+    code:'lst = [3, 1, 4, 1, 5, 9]\nlst.sort(reverse=True)\nprint(lst[:3])',
+    answer:'[9, 5, 4]',
+    explanation:'Sort descending: [9,5,4,3,1,1]. First 3: [9,5,4].'},
+  {id:'mk2_14', type:'short', points:1, prompt:'What is the output?',
+    code:'word = "hello"\nresult = ""\nfor c in word:\n    result = c + result\nprint(result)',
+    answer:'olleh',
+    explanation:'Reverses string by prepending each character.'},
+  {id:'mk2_15', type:'short', points:1, prompt:'What is the output?',
+    code:'def f(lst):\n    lst.append(99)\nmy_list = [1, 2, 3]\nf(my_list)\nprint(my_list)',
+    answer:'[1, 2, 3, 99]',
+    explanation:'Lists are mutable - the function modifies the original.'},
+  {id:'mk2_16', type:'short', points:1, prompt:'What is the output?',
+    code:'a = [1, 2, 3]\nb = a[:]\nb.append(4)\nprint(a)',
+    answer:'[1, 2, 3]',
+    explanation:'a[:] creates a slice copy. b is independent of a.'},
+  {id:'mk2_17', type:'short', points:1, prompt:'What is the output?',
+    code:'d = {"a": 1, "b": 2}\nfor k, v in d.items():\n    print(k, v)',
+    answer:'a 1\nb 2',
+    acceptedAnswers:['a 1 b 2','a 1\nb 2'],
+    explanation:'.items() yields (key, value) pairs.'},
+  {id:'mk2_18', type:'short', points:1, prompt:'What is the output?',
+    code:'nums = [1, 2, 3]\nresult = list(map(lambda x: x*x, nums))\nprint(result)',
+    answer:'[1, 4, 9]',
+    explanation:'map applies x*x to each element. (lambda is advanced but trace logic still works)'},
+  {id:'mk2_19', type:'short', points:1, prompt:'What is the output?',
+    code:'lst = [10, 20, 30]\nprint(lst.pop(1))\nprint(lst)',
+    answer:'20\n[10, 30]',
+    acceptedAnswers:['20 [10, 30]','20\n[10, 30]'],
+    explanation:'pop(1) removes and returns index 1 element.'},
+  {id:'mk2_20', type:'short', points:1, prompt:'What is the output?',
+    code:'def f(*args):\n    return sum(args)\nprint(f(1, 2, 3, 4))',
+    answer:'10',
+    explanation:'*args collects all args as tuple. sum = 10.'},
+];
+
+// ─── MOCK EXAM 3: 코딩 중심 ──────────────────────────────
+questions.mock3 = [
+  {id:'mk3_1', type:'long', points:2, prompt:'Write a function `vowel_count(s)` that returns the number of vowels (a,e,i,o,u) in string s.',
+    answer:'def vowel_count(s):\n    count = 0\n    for c in s.lower():\n        if c in "aeiou":\n            count += 1\n    return count',
+    explanation:'Loop through string, count vowels (case-insensitive with .lower()).'},
+  {id:'mk3_2', type:'long', points:2, prompt:'Write a function that takes a list and returns a NEW list with duplicates removed (preserving order).',
+    answer:'def remove_dup(lst):\n    result = []\n    for x in lst:\n        if x not in result:\n            result.append(x)\n    return result',
+    explanation:'Check if element already in result before adding.'},
+  {id:'mk3_3', type:'long', points:2, prompt:'Write a function `word_count(text)` that returns a dictionary {word: count} from the input text.',
+    answer:'def word_count(text):\n    words = text.split()\n    count = {}\n    for w in words:\n        count[w] = count.get(w, 0) + 1\n    return count',
+    explanation:'Use .split() and .get(w, 0) pattern for counting.'},
+  {id:'mk3_4', type:'long', points:2, prompt:'Write a program that asks the user for 5 numbers and prints the max, min, and average.',
+    answer:'nums = []\nfor i in range(5):\n    n = int(input(f"Number {i+1}: "))\n    nums.append(n)\nprint("Max:", max(nums))\nprint("Min:", min(nums))\nprint("Avg:", sum(nums) / len(nums))',
+    explanation:'Collect input in loop, use built-in functions.'},
+  {id:'mk3_5', type:'long', points:2, prompt:'Write a function that takes a list of names and a name. Returns True if the name is in the list (case-insensitive), False otherwise.',
+    answer:'def is_in_list(names, target):\n    for name in names:\n        if name.lower() == target.lower():\n            return True\n    return False',
+    explanation:'Compare both .lower() versions.'},
+  {id:'mk3_6', type:'long', points:2, prompt:'Write a function that takes a dict {student: [scores]} and returns dict {student: average}.',
+    answer:'def averages(d):\n    result = {}\n    for student, scores in d.items():\n        result[student] = sum(scores) / len(scores)\n    return result',
+    explanation:'Iterate items, compute average for each.'},
+  {id:'mk3_7', type:'long', points:2, prompt:'Write a program: roll two dice until you get doubles (same number). Print each roll, and total number of rolls.',
+    answer:'import random\nrolls = 0\nwhile True:\n    d1 = random.randrange(1, 7)\n    d2 = random.randrange(1, 7)\n    rolls += 1\n    print(d1, d2)\n    if d1 == d2:\n        break\nprint("Total rolls:", rolls)',
+    explanation:'Use while True + break. randrange(1,7) for dice (1-6).'},
+  {id:'mk3_8', type:'long', points:2, prompt:'Write a function that takes a string and returns it with words reversed (e.g. "I love python" → "python love I").',
+    answer:'def reverse_words(s):\n    return " ".join(s.split()[::-1])',
+    explanation:'split → reverse list → join.'},
+];
+
+
+// ============================================================
+//  ERROR REFERENCE
+// ============================================================
+const errorRef = `
+<div class="page-header">
+  <div class="page-title">⚠️ Python 에러 클래스 명</div>
+  <div class="page-subtitle">중간고사에서 -1점 받았던 부분! 정확한 에러 이름이 중요해요.</div>
+</div>
+
+<div class="warn-box">
+<strong>중간고사 교훈:</strong> 문제 11에서 "syntax error"라고 썼다가 0/1점!<br>
+정답은 <code class="inline">IndexError</code> — <strong>대소문자 + 붙여쓰기 정확히!</strong>
+</div>
+
+<h2>🎯 Python 표준 에러 클래스</h2>
+<table class="tbl">
+<thead><tr><th>에러 이름</th><th>발생 상황</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">IndexError</code></td><td>인덱스 범위 초과</td><td><code class="inline">"abc"[3]</code> → IndexError</td></tr>
+<tr><td><code class="inline">KeyError</code></td><td>딕셔너리에 키 없음</td><td><code class="inline">{'a':1}['b']</code> → KeyError</td></tr>
+<tr><td><code class="inline">TypeError</code></td><td>타입 불일치</td><td><code class="inline">"5" + 3</code> → TypeError</td></tr>
+<tr><td><code class="inline">ValueError</code></td><td>타입 OK, 값 부적절</td><td><code class="inline">int("hello")</code> → ValueError</td></tr>
+<tr><td><code class="inline">NameError</code></td><td>정의 안 된 변수</td><td><code class="inline">print(xyz)</code> → NameError</td></tr>
+<tr><td><code class="inline">SyntaxError</code></td><td>문법 오류</td><td><code class="inline">if x > 0</code> (콜론 빠짐)</td></tr>
+<tr><td><code class="inline">ZeroDivisionError</code></td><td>0으로 나누기</td><td><code class="inline">10 / 0</code> → ZeroDivisionError</td></tr>
+<tr><td><code class="inline">AttributeError</code></td><td>속성/메소드 없음</td><td><code class="inline">"abc".something()</code></td></tr>
+<tr><td><code class="inline">ImportError</code></td><td>모듈 import 실패</td><td><code class="inline">import nosuchmodule</code></td></tr>
+<tr><td><code class="inline">IndentationError</code></td><td>들여쓰기 오류</td><td>들여쓰기 일관 X</td></tr>
+</tbody>
+</table>
+
+<div class="info-box">
+<strong>💡 시험 팁:</strong> "What error?" 묻는 문제에는<br>
+✅ <code class="inline">IndexError</code>, <code class="inline">TypeError</code> (대문자, 붙여쓰기)<br>
+❌ "index error", "Index Error", "indexerror" (감점 위험)
+</div>
+
+<h2>🧪 예시 분석</h2>
+<h3>TypeError 예시</h3>
+<pre class="code"><span class="com"># input은 항상 str 반환</span>
+score = input(<span class="str">"점수: "</span>)
+<span class="kw">if</span> score >= <span class="num">10</span>:   <span class="com"># TypeError! str과 int 비교 불가</span>
+    <span class="kw">print</span>(<span class="str">"PASS"</span>)
+
+<span class="com"># 수정</span>
+score = int(input(<span class="str">"점수: "</span>))</pre>
+
+<h3>ValueError 예시</h3>
+<pre class="code">x = int(<span class="str">"hello"</span>)   <span class="com"># ValueError! 숫자가 아닌데 int 변환</span>
+y = int(<span class="str">"10"</span>)      <span class="com"># OK</span>
+z = int(<span class="str">"10.5"</span>)    <span class="com"># ValueError! 정수 형식 아님</span></pre>
+
+<h3>KeyError 예시</h3>
+<pre class="code">d = {<span class="str">'a'</span>: <span class="num">1</span>, <span class="str">'b'</span>: <span class="num">2</span>}
+<span class="kw">print</span>(d[<span class="str">'c'</span>])      <span class="com"># KeyError</span>
+
+<span class="com"># 안전한 방법</span>
+<span class="kw">print</span>(d.get(<span class="str">'c'</span>))         <span class="com"># None (에러 X)</span>
+<span class="kw">print</span>(d.get(<span class="str">'c'</span>, <span class="num">0</span>))      <span class="com"># 0 (기본값)</span></pre>
+`;
+
+// ============================================================
+//  CHEATSHEET
+// ============================================================
+const cheatsheet = `
+<div class="page-header">
+  <div class="page-title">📋 핵심 요약 (Cheatsheet)</div>
+  <div class="page-subtitle">시험 직전 빠르게 훑어보기</div>
+</div>
+
+<h2>🔡 String 메소드</h2>
+<table class="tbl">
+<thead><tr><th>메소드</th><th>예시</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">upper / lower</code></td><td><code class="inline">"Hi".upper()</code></td><td>"HI"</td></tr>
+<tr><td><code class="inline">capitalize</code></td><td><code class="inline">"hi all".capitalize()</code></td><td>"Hi all"</td></tr>
+<tr><td><code class="inline">swapcase</code></td><td><code class="inline">"Hi".swapcase()</code></td><td>"hI"</td></tr>
+<tr><td><code class="inline">find(x)</code></td><td><code class="inline">"banana".find("na")</code></td><td>2 (없으면 -1)</td></tr>
+<tr><td><code class="inline">count(x)</code></td><td><code class="inline">"banana".count("a")</code></td><td>3</td></tr>
+<tr><td><code class="inline">replace(a,b)</code></td><td><code class="inline">"abc".replace("b","X")</code></td><td>"aXc"</td></tr>
+<tr><td><code class="inline">split()</code></td><td><code class="inline">"a b c".split()</code></td><td>['a','b','c']</td></tr>
+<tr><td><code class="inline">split(",")</code></td><td><code class="inline">"a,b,c".split(",")</code></td><td>['a','b','c']</td></tr>
+<tr><td><code class="inline">"sep".join(lst)</code></td><td><code class="inline">"-".join(["a","b"])</code></td><td>"a-b"</td></tr>
+<tr><td><code class="inline">isalpha/isdigit</code></td><td><code class="inline">"abc".isalpha()</code></td><td>True</td></tr>
+</tbody>
+</table>
+
+<h2>📋 List 메소드</h2>
+<table class="tbl">
+<thead><tr><th>메소드</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">append(x)</code></td><td>끝에 추가</td></tr>
+<tr><td><code class="inline">insert(i,x)</code></td><td>i 위치 삽입</td></tr>
+<tr><td><code class="inline">extend(lst)</code></td><td>여러 개 추가</td></tr>
+<tr><td><code class="inline">pop()</code> / <code class="inline">pop(i)</code></td><td>제거+반환</td></tr>
+<tr><td><code class="inline">remove(x)</code></td><td>첫 x 제거</td></tr>
+<tr><td><code class="inline">sort()</code> (in-place) vs <code class="inline">sorted(lst)</code> (new)</td><td>정렬</td></tr>
+<tr><td><code class="inline">reverse()</code></td><td>역순</td></tr>
+<tr><td><code class="inline">index(x)</code></td><td>x의 위치</td></tr>
+<tr><td><code class="inline">count(x)</code></td><td>개수</td></tr>
+</tbody>
+</table>
+
+<h2>📦 Dictionary 메소드</h2>
+<table class="tbl">
+<thead><tr><th>메소드</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">d[k]</code></td><td>값 (없으면 KeyError)</td></tr>
+<tr><td><code class="inline">d.get(k)</code></td><td>값 (없으면 None)</td></tr>
+<tr><td><code class="inline">d.get(k, def)</code></td><td>값 (없으면 def)</td></tr>
+<tr><td><code class="inline">d.keys()</code></td><td>모든 키</td></tr>
+<tr><td><code class="inline">d.values()</code></td><td>모든 값</td></tr>
+<tr><td><code class="inline">d.items()</code></td><td>(키,값) 튜플들</td></tr>
+<tr><td><code class="inline">d.pop(k)</code></td><td>제거+반환</td></tr>
+<tr><td><code class="inline">d.update(d2)</code></td><td>합치기/덮어쓰기</td></tr>
+<tr><td><code class="inline">k in d</code></td><td>키 존재 여부</td></tr>
+</tbody>
+</table>
+
+<h2>🎲 Random 모듈</h2>
+<pre class="code"><span class="kw">import</span> random
+random.randrange(<span class="num">1</span>, <span class="num">10</span>)        <span class="com"># 1~9 정수</span>
+random.uniform(<span class="num">1</span>, <span class="num">2</span>)           <span class="com"># 1~2 실수</span>
+random.choice([<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>])         <span class="com"># 1개 선택</span>
+random.sample([<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>], <span class="num">2</span>)     <span class="com"># 2개 중복없이</span>
+random.shuffle(lst)              <span class="com"># 섞기 (in-place)</span></pre>
+
+<h2>📐 Math 모듈</h2>
+<pre class="code"><span class="kw">import</span> math
+math.pi, math.e
+math.sqrt(<span class="num">16</span>)        <span class="com"># 4.0</span>
+math.pow(<span class="num">2</span>, <span class="num">3</span>)       <span class="com"># 8.0</span>
+math.ceil(<span class="num">3.2</span>)        <span class="com"># 4</span>
+math.floor(<span class="num">3.8</span>)       <span class="com"># 3</span>
+math.factorial(<span class="num">5</span>)    <span class="com"># 120</span>
+math.fabs(-<span class="num">5</span>)        <span class="com"># 5.0</span></pre>
+
+<h2>📅 Datetime</h2>
+<pre class="code"><span class="kw">from</span> datetime <span class="kw">import</span> date
+today = date.today()
+today.year, today.month, today.day
+today.weekday()   <span class="com"># 0=월, 6=일</span></pre>
+
+<h2>🔄 Tuple</h2>
+<pre class="code">t = (<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>)
+t = <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>        <span class="com"># 괄호 없어도 OK</span>
+t = (<span class="num">1</span>,)            <span class="com"># 원소 1개 → 쉼표 필수</span>
+list(t)            <span class="com"># 리스트로</span>
+tuple(lst)         <span class="com"># 튜플로</span>
+zip(a, b)          <span class="com"># 짝짓기</span></pre>
+
+<h2>🎯 슬라이싱</h2>
+<pre class="code">s[<span class="num">1</span>:<span class="num">5</span>]    <span class="com"># 인덱스 1~4 (5 제외)</span>
+s[:<span class="num">3</span>]     <span class="com"># 처음~인덱스 2</span>
+s[<span class="num">3</span>:]     <span class="com"># 인덱스 3~끝</span>
+s[::<span class="num">2</span>]    <span class="com"># 2칸씩</span>
+s[::-<span class="num">1</span>]   <span class="com"># 역순</span></pre>
+
+<h2>⚠️ 자주 틀리는 함정</h2>
+<table class="tbl">
+<thead><tr><th>코드</th><th>결과</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">"10" &lt; "2"</code></td><td>True</td><td>사전식: '1' &lt; '2'</td></tr>
+<tr><td><code class="inline">[1] in [1,2,3]</code></td><td>False</td><td>[1]은 리스트, 원소는 정수</td></tr>
+<tr><td><code class="inline">"abc"[3]</code></td><td>IndexError</td><td>인덱스 0,1,2만 유효</td></tr>
+<tr><td><code class="inline">'2' ** 3</code></td><td>Error</td><td>문자열엔 ** 안 됨</td></tr>
+<tr><td><code class="inline">int("hi")</code></td><td>ValueError</td><td>숫자 형식 아님</td></tr>
+<tr><td><code class="inline">d['x']</code> (없는 키)</td><td>KeyError</td><td>get() 쓰면 안전</td></tr>
+<tr><td><code class="inline">range(5, -1, -2)</code></td><td>[5,3,1]</td><td>stop(-1) 제외!</td></tr>
+<tr><td><code class="inline">(1)</code></td><td>그냥 정수</td><td>튜플은 (1,)</td></tr>
+</tbody>
+</table>
+
+<h2>🚨 에러 클래스 (대소문자 정확히!)</h2>
+<ul style="line-height: 2;">
+  <li><code class="inline">IndexError</code> · <code class="inline">KeyError</code> · <code class="inline">TypeError</code></li>
+  <li><code class="inline">ValueError</code> · <code class="inline">NameError</code> · <code class="inline">SyntaxError</code></li>
+  <li><code class="inline">ZeroDivisionError</code> · <code class="inline">AttributeError</code></li>
+</ul>
+`;
+
+// ============================================================
+//  MIDTERM REVIEW
+// ============================================================
+const midtermReview = `
+<div class="page-header">
+  <div class="page-title">📊 중간고사 복기</div>
+  <div class="page-subtitle">지난 시험 (17.5/20) 분석 및 교훈</div>
+</div>
+
+<div class="result-banner">
+  <div class="result-score">17.5 / 20</div>
+  <div class="result-text">정답률 87.5% · 74분 사용</div>
+</div>
+
+<h2>❌ 감점된 문제 분석</h2>
+
+<h3>문제 11 (-1점): "abc"[3] 에러 이름</h3>
+<div class="warn-box">
+<strong>제출 답:</strong> "Syntax error... 이후 정정해서 index error"<br>
+<strong>정답:</strong> <code class="inline">IndexError</code><br>
+<strong>교훈:</strong> 첫 답이 확정됨. 에러 이름은 <strong>정확한 클래스명</strong>으로!
+</div>
+
+<h3>문제 16 (-1점): 샌드위치 주문 (2점 중 1점)</h3>
+<div class="warn-box">
+<strong>채점자 코멘트:</strong>
+<ul style="margin: 8px 0; padding-left: 20px;">
+<li>토핑마다 묻지 않고 <strong>인덱스 입력</strong> 받음 (요구사항 다름)</li>
+<li><code class="inline">yn = print(...)</code> → yn이 None 됨 (input과 헷갈림)</li>
+<li><code class="inline">if(inp==n)</code> → NameError (문자열은 "n")</li>
+<li>주문 개수 카운터 없음</li>
+</ul>
+<strong>교훈:</strong> 문제 요구사항 정확히 읽고, <strong>print/input 구분</strong>!
+</div>
+
+<h3>문제 19 (-0.5점): [1] in [1,2,3]</h3>
+<div class="warn-box">
+<strong>제출 답:</strong> True<br>
+<strong>정답:</strong> <code class="inline">False</code><br>
+<strong>이유:</strong> [1]은 리스트, alist의 원소는 정수. 다른 타입!<br>
+<strong>교훈:</strong> <code class="inline">in</code> 연산자는 <strong>완전히 같은 타입+값</strong>의 원소를 찾음
+</div>
+
+<h2>✅ 잘 한 점 (만점받은 어려운 문제들)</h2>
+<ul style="line-height: 2;">
+  <li>문제 7 (1점): elif 논리 오류 - 중첩 if 방식으로 인정</li>
+  <li>문제 14 (1점): 'sea' > 'ocean' 사전식 설명</li>
+  <li>문제 15 (2점): 비밀번호 100번 시도</li>
+  <li>문제 20 (2점): 식사 선택 - 완벽</li>
+  <li>문제 21 (1점): TypeError + int() 수정</li>
+</ul>
+
+<h2>📋 다음 시험 (기말) 대비 체크리스트</h2>
+<div class="info-box">
+<strong>🎯 핵심 학습 포인트:</strong>
+<ol style="margin: 8px 0; padding-left: 20px;">
+<li><strong>에러 클래스명 정확히</strong> - IndexError, TypeError, KeyError, ValueError, NameError, SyntaxError, ZeroDivisionError</li>
+<li><strong>코딩 문제 요구사항</strong> - 번호로 정리 후 풀고, 끝나면 체크</li>
+<li><strong>함정 문제 주의</strong> - 타입 헷갈리는 것 ([1] in [1,2,3] 같은)</li>
+<li><strong>첫 답이 확정</strong> - 확신 없으면 빈 칸 → 마지막에 결정</li>
+<li><strong>print vs input</strong> - 코딩에서 절대 헷갈리지 말 것</li>
+</ol>
+</div>
+
+<h2>📊 시험 출제 포맷 (참고)</h2>
+<table class="tbl">
+<thead><tr><th>유형</th><th>문항 수</th><th>배점</th><th>주의점</th></tr></thead>
+<tbody>
+<tr><td>객관식</td><td>~10문항</td><td>각 0.5점</td><td>함정 포함 (사전식, in 연산자 등)</td></tr>
+<tr><td>빈칸 채우기</td><td>~4문항</td><td>각 1점</td><td>연산자/range 인자/형변환</td></tr>
+<tr><td>서술형</td><td>~4문항</td><td>각 1점</td><td><strong>에러명 정확히!</strong></td></tr>
+<tr><td>코딩</td><td>~3문항</td><td>각 2점</td><td>요구사항 다 충족</td></tr>
+</tbody>
+</table>
+`;
+
+// ============================================================
+//  STATE & ROUTING
+// ============================================================
+const state = {
+  view: 'home',
+  answers: {},
+  graded: {},
+  mockActive: false,
+  mockTimer: null,
+  mockTimeLeft: 0,
+  currentMock: null
+};
+
+function setView(v) {
+  state.view = v;
+  state.answers = {};
+  state.graded = {};
+  if (state.mockTimer) { clearInterval(state.mockTimer); state.mockTimer = null; }
+  state.mockActive = false;
+  render();
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.view === v);
+  });
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  const view = state.view;
+  const el = document.getElementById('view');
+  
+  if (view === 'home') { renderHome(); return; }
+  if (view === 'errors') { el.innerHTML = errorRef; return; }
+  if (view === 'cheatsheet') { el.innerHTML = cheatsheet; return; }
+  if (view === 'midterm-review') { el.innerHTML = midtermReview; return; }
+  
+  if (view.startsWith('concept:')) {
+    const key = view.split(':')[1];
+    el.innerHTML = concepts[key] || '<p>준비중...</p>';
+    return;
+  }
+  
+  if (view.startsWith('quiz:')) {
+    const key = view.split(':')[1];
+    renderQuiz(key);
+    return;
+  }
+  
+  if (view.startsWith('mock:')) {
+    const num = view.split(':')[1];
+    renderMockIntro(num);
+    return;
+  }
+  
+  el.innerHTML = '<p>페이지를 찾을 수 없어요.</p>';
+}
+
+function renderHome() {
+  const el = document.getElementById('view');
+  el.innerHTML = `
+    <div class="page-header">
+      <div class="page-title">🐍 Python 기말고사 대비</div>
+      <div class="page-subtitle">파이썬 프로그래밍 05분반 · 2026 Spring · Final Exam</div>
+    </div>
+    
+    <div class="info-box">
+      <strong>📚 학습 가이드</strong><br>
+      1. <strong>개념 정리</strong>에서 주제별 핵심 학습<br>
+      2. <strong>주제별 연습문제</strong>로 실력 점검<br>
+      3. <strong>모의고사</strong>로 실전 감각 키우기<br>
+      4. <strong>에러 클래스명</strong> 페이지로 자주 틀리는 부분 보완<br>
+      5. 시험 전 <strong>핵심 요약</strong> 페이지로 마무리
+    </div>
+    
+    <h2>📖 강의 범위</h2>
+    <div class="grid grid-4">
+      <div class="card" data-nav="concept:string">
+        <div class="card-icon">🔤</div>
+        <div class="card-title">15. String</div>
+        <div class="card-desc">문자열 기초/메소드</div>
+      </div>
+      <div class="card" data-nav="concept:list">
+        <div class="card-icon">📋</div>
+        <div class="card-title">16. List</div>
+        <div class="card-desc">리스트 메소드/2D</div>
+      </div>
+      <div class="card" data-nav="concept:stringlist">
+        <div class="card-icon">🔄</div>
+        <div class="card-title">17. String & List</div>
+        <div class="card-desc">split/join/deepcopy</div>
+      </div>
+      <div class="card" data-nav="concept:function">
+        <div class="card-icon">⚙️</div>
+        <div class="card-title">18. Function</div>
+        <div class="card-desc">내장 함수, math</div>
+      </div>
+      <div class="card" data-nav="concept:userfunc">
+        <div class="card-icon">📦</div>
+        <div class="card-title">19. User Function</div>
+        <div class="card-desc">사용자 정의 함수</div>
+      </div>
+      <div class="card" data-nav="concept:random">
+        <div class="card-icon">🎲</div>
+        <div class="card-title">20. Random</div>
+        <div class="card-desc">randrange/choice/sample</div>
+      </div>
+      <div class="card" data-nav="concept:module">
+        <div class="card-icon">📚</div>
+        <div class="card-title">22. Module</div>
+        <div class="card-desc">math/datetime/os</div>
+      </div>
+      <div class="card" data-nav="concept:tuple">
+        <div class="card-icon">🔒</div>
+        <div class="card-title">24. Tuple</div>
+        <div class="card-desc">불변 시퀀스, zip</div>
+      </div>
+      <div class="card" data-nav="concept:dict">
+        <div class="card-icon">🗂️</div>
+        <div class="card-title">25-26. Dictionary</div>
+        <div class="card-desc">키-값 저장</div>
+      </div>
+    </div>
+    
+    <h2>🎯 빠른 시작</h2>
+    <div class="grid grid-3">
+      <div class="card" data-nav="quiz:integrated">
+        <div class="card-icon">📝</div>
+        <div class="card-title">종합 연습문제</div>
+        <div class="card-desc">전 범위 통합 문제</div>
+      </div>
+      <div class="card" data-nav="mock:1">
+        <div class="card-icon">🔥</div>
+        <div class="card-title">모의고사 1</div>
+        <div class="card-desc">실전 형식 (45분)</div>
+      </div>
+      <div class="card" data-nav="cheatsheet">
+        <div class="card-icon">📋</div>
+        <div class="card-title">핵심 요약</div>
+        <div class="card-desc">시험 직전용 치트시트</div>
+      </div>
+      <div class="card" data-nav="errors">
+        <div class="card-icon">⚠️</div>
+        <div class="card-title">에러 클래스</div>
+        <div class="card-desc">중간고사 -1점 보완!</div>
+      </div>
+      <div class="card" data-nav="midterm-review">
+        <div class="card-icon">📊</div>
+        <div class="card-title">중간고사 복기</div>
+        <div class="card-desc">17.5/20 분석</div>
+      </div>
+    </div>
+  `;
+  
+  el.querySelectorAll('[data-nav]').forEach(card => {
+    card.addEventListener('click', () => setView(card.dataset.nav));
+  });
+}
+
+function renderQuiz(topic) {
+  const el = document.getElementById('view');
+  const qs = questions[topic] || [];
+  
+  if (qs.length === 0) {
+    el.innerHTML = `
+      <div class="page-header">
+        <div class="page-title">📝 ${topic} 연습문제</div>
+        <div class="page-subtitle">아직 문제 데이터가 준비중입니다.</div>
+      </div>
+      <p>이 섹션의 문제는 다음 업데이트에 추가됩니다!</p>
+    `;
+    return;
+  }
+  
+  let html = `
+    <div class="page-header">
+      <div class="page-title">📝 ${topic} 연습문제</div>
+      <div class="page-subtitle">총 ${qs.length}문항</div>
+    </div>
+  `;
+  
+  qs.forEach((q, idx) => {
+    html += renderQuestion(q, idx + 1);
+  });
+  
+  html += `
+    <div style="margin-top: 24px;">
+      <button class="btn btn-primary" onclick="submitQuiz('${topic}')">제출하기</button>
+      <button class="btn btn-secondary" onclick="resetQuiz('${topic}')">다시 풀기</button>
+    </div>
+    <div id="quiz-result"></div>
+  `;
+  
+  el.innerHTML = html;
+  attachQuizHandlers(qs);
+}
+
+function renderQuestion(q, num) {
+  let html = `<div class="quiz-q" data-qid="${q.id}">
+    <div>
+      <span class="quiz-q-num">문제 ${num}</span>
+      ${q.points ? `<span class="quiz-q-points">${q.points}점</span>` : ''}
+    </div>
+    <div class="quiz-q-prompt">${q.prompt}</div>`;
+  
+  if (q.code) {
+    html += `<pre class="code">${escapeHtml(q.code)}</pre>`;
+  }
+  
+  if (q.type === 'mcq') {
+    q.options.forEach((opt, i) => {
+      html += `
+        <label class="quiz-opt">
+          <input type="radio" name="${q.id}" value="${escapeHtml(opt)}">
+          <code class="inline">${escapeHtml(opt)}</code>
+        </label>
+      `;
+    });
+  } else if (q.type === 'short') {
+    html += `<input type="text" class="quiz-answer-input" name="${q.id}" placeholder="답을 입력하세요...">`;
+  } else if (q.type === 'long') {
+    html += `<textarea class="quiz-answer-input" name="${q.id}" placeholder="답을 입력하세요..."></textarea>`;
+  }
+  
+  html += `<div class="feedback-area" id="fb-${q.id}"></div>`;
+  html += `</div>`;
+  return html;
+}
+
+function attachQuizHandlers(qs) {
+  qs.forEach(q => {
+    if (q.type === 'mcq') {
+      document.querySelectorAll(`input[name="${q.id}"]`).forEach(el => {
+        el.addEventListener('change', () => { state.answers[q.id] = el.value; });
+      });
+    } else {
+      document.querySelectorAll(`input[name="${q.id}"], textarea[name="${q.id}"]`).forEach(el => {
+        el.addEventListener('input', () => { state.answers[q.id] = el.value; });
+      });
+    }
+  });
+}
+
+function isCorrect(q, userAns) {
+  if (userAns === undefined || userAns === null || userAns === '') return false;
+  
+  if (q.type === 'mcq') return userAns === q.answer;
+  
+  // Strict normalize first
+  const strictNormalize = (s) => String(s).trim().replace(/\r\n/g, '\n');
+  // Loose normalize: collapse all whitespace
+  const looseNormalize = (s) => String(s).trim().replace(/\s+/g, ' ');
+  
+  const userStrict = strictNormalize(userAns);
+  const userLoose = looseNormalize(userAns);
+  
+  const acceptable = [q.answer, ...(q.acceptedAnswers || [])];
+  
+  for (const a of acceptable) {
+    if (strictNormalize(a) === userStrict) return true;
+  }
+  for (const a of acceptable) {
+    if (looseNormalize(a) === userLoose) return true;
+  }
+  return false;
+}
+
+function submitQuiz(topic) {
+  const qs = questions[topic];
+  let correctCount = 0;
+  
+  qs.forEach(q => {
+    const userAns = state.answers[q.id];
+    const ok = isCorrect(q, userAns);
+    state.graded[q.id] = ok;
+    if (ok) correctCount++;
+    
+    const fbEl = document.getElementById('fb-' + q.id);
+    if (!fbEl) return;
+    
+    if (ok) {
+      fbEl.innerHTML = `<div class="feedback ok">✓ <strong>정답입니다!</strong> ${q.explanation || ''}</div>`;
+    } else {
+      fbEl.innerHTML = `<div class="feedback no">✗ <strong>오답.</strong> 정답: <code class="inline">${escapeHtml(q.answer)}</code><br>${q.explanation || ''}</div>`;
+    }
+    
+    // Mark options for MCQ
+    if (q.type === 'mcq') {
+      document.querySelectorAll(`.quiz-q[data-qid="${q.id}"] .quiz-opt`).forEach(opt => {
+        const input = opt.querySelector('input');
+        if (input.value === q.answer) opt.classList.add('correct');
+        if (input.value === userAns && userAns !== q.answer) opt.classList.add('wrong');
+      });
+    }
+  });
+  
+  const pct = Math.round(correctCount * 100 / qs.length);
+  document.getElementById('quiz-result').innerHTML = `
+    <div class="result-banner">
+      <div class="result-score">${correctCount} / ${qs.length}</div>
+      <div class="result-text">정답률 ${pct}%</div>
+    </div>
+  `;
+  document.getElementById('quiz-result').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz(topic) {
+  state.answers = {};
+  state.graded = {};
+  renderQuiz(topic);
+}
+
+function renderMockIntro(num) {
+  const el = document.getElementById('view');
+  const titles = { '1': '모의고사 1 (종합)', '2': '모의고사 2 (트레이싱)', '3': '모의고사 3 (코딩)' };
+  const descs = {
+    '1': '실제 시험과 유사한 형식. 객관식 + 단답 + 서술 + 코딩.',
+    '2': '출력 예측 / 추적 (트레이싱) 중심.',
+    '3': '코드 작성 중심.'
+  };
+  
+  const qs = questions['mock' + num] || [];
+  
+  el.innerHTML = `
+    <div class="page-header">
+      <div class="page-title">🔥 ${titles[num]}</div>
+      <div class="page-subtitle">${descs[num]}</div>
+    </div>
+    
+    <div class="info-box">
+      <strong>📋 시험 정보</strong><br>
+      • 총 ${qs.length || '?'}문항<br>
+      • 제한 시간: 45분<br>
+      • 5분 남으면 빨간색 깜박임<br>
+      • 시간 종료 시 자동 제출<br>
+      • 시작 후에는 일시정지 불가
+    </div>
+    
+    ${qs.length === 0 ? '<p style="color:#c73e1d;">⚠️ 문제 데이터가 아직 준비중입니다. 다음 업데이트를 기다려주세요!</p>' : ''}
+    
+    <button class="btn btn-primary" onclick="startMock('${num}')" ${qs.length === 0 ? 'disabled' : ''}>
+      시험 시작
+    </button>
+  `;
+}
+
+function startMock(num) {
+  state.mockActive = true;
+  state.currentMock = num;
+  state.mockTimeLeft = 45 * 60; // 45 minutes
+  state.answers = {};
+  state.graded = {};
+  
+  renderMockQuiz(num);
+  
+  state.mockTimer = setInterval(() => {
+    state.mockTimeLeft--;
+    updateTimer();
+    if (state.mockTimeLeft <= 0) {
+      clearInterval(state.mockTimer);
+      submitMock(num);
+    }
+  }, 1000);
+}
+
+function renderMockQuiz(num) {
+  const el = document.getElementById('view');
+  const qs = questions['mock' + num];
+  const titles = { '1': '모의고사 1 (종합)', '2': '모의고사 2 (트레이싱)', '3': '모의고사 3 (코딩)' };
+  
+  let html = `
+    <div class="timer-bar">
+      <div><strong>${titles[num]}</strong> · ${qs.length}문항</div>
+      <div class="timer" id="timer">45:00</div>
+    </div>
+  `;
+  
+  qs.forEach((q, idx) => {
+    html += renderQuestion(q, idx + 1);
+  });
+  
+  html += `
+    <div style="margin-top: 24px;">
+      <button class="btn btn-warn" onclick="submitMock('${num}')">제출하기</button>
+    </div>
+    <div id="quiz-result"></div>
+  `;
+  
+  el.innerHTML = html;
+  attachQuizHandlers(qs);
+}
+
+function updateTimer() {
+  const t = document.getElementById('timer');
+  if (!t) return;
+  const m = Math.floor(state.mockTimeLeft / 60);
+  const s = state.mockTimeLeft % 60;
+  t.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  if (state.mockTimeLeft <= 300) t.classList.add('warn'); // 5 min left
+}
+
+function submitMock(num) {
+  if (state.mockTimer) { clearInterval(state.mockTimer); state.mockTimer = null; }
+  state.mockActive = false;
+  
+  const qs = questions['mock' + num];
+  let totalPoints = 0, earnedPoints = 0;
+  
+  qs.forEach(q => {
+    const userAns = state.answers[q.id];
+    const ok = isCorrect(q, userAns);
+    state.graded[q.id] = ok;
+    const pts = q.points || 1;
+    totalPoints += pts;
+    if (ok) earnedPoints += pts;
+    
+    const fbEl = document.getElementById('fb-' + q.id);
+    if (!fbEl) return;
+    
+    if (ok) {
+      fbEl.innerHTML = `<div class="feedback ok">✓ <strong>정답입니다!</strong> ${q.explanation || ''}</div>`;
+    } else {
+      fbEl.innerHTML = `<div class="feedback no">✗ <strong>오답.</strong> 정답: <code class="inline">${escapeHtml(q.answer)}</code><br>${q.explanation || ''}</div>`;
+    }
+    
+    if (q.type === 'mcq') {
+      document.querySelectorAll(`.quiz-q[data-qid="${q.id}"] .quiz-opt`).forEach(opt => {
+        const input = opt.querySelector('input');
+        if (input.value === q.answer) opt.classList.add('correct');
+        if (input.value === userAns && userAns !== q.answer) opt.classList.add('wrong');
+      });
+    }
+  });
+  
+  const pct = Math.round(earnedPoints * 100 / totalPoints);
+  document.getElementById('quiz-result').innerHTML = `
+    <div class="result-banner">
+      <div class="result-score">${earnedPoints} / ${totalPoints}점</div>
+      <div class="result-text">정답률 ${pct}%</div>
+    </div>
+  `;
+  document.getElementById('quiz-result').scrollIntoView({ behavior: 'smooth' });
+}
+
+function escapeHtml(s) {
+  if (s === undefined || s === null) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+document.querySelectorAll('.nav-item').forEach(el => {
+  el.addEventListener('click', () => setView(el.dataset.view));
+});
+setView('home');
+</script>
+
+</body>
+</html>
